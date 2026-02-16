@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState } from 'react';
@@ -9,9 +8,10 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { PLATFORMS } from '@/lib/constants';
 import { PlatformCard } from '@/components/home/PlatformCard';
 import { PlatformSuggester } from '@/components/ai/PlatformSuggester';
-import { Search, Sparkles, Filter } from 'lucide-react';
+import { Search, Sparkles } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const { user } = useAuth();
@@ -23,6 +23,7 @@ export default function Home() {
   }
 
   const categories = ['TODOS', 'VENTAS', 'OPERACIONES', 'RECURSOS', 'SOPORTE'];
+  const teamImage = PlaceHolderImages.find(img => img.id === 'team-background')?.imageUrl || '';
 
   const filteredPlatforms = PLATFORMS.filter(p => {
     const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -39,19 +40,21 @@ export default function Home() {
         <main className="flex-1 overflow-y-auto p-6 md:p-10 scrollbar-hide">
           <div className="max-w-7xl mx-auto space-y-12 animate-fade-in">
             
-            {/* Immersive Hero Section with Team Background */}
-            <section className="relative rounded-[3.5rem] p-16 overflow-hidden shadow-2xl min-h-[500px] flex items-center">
-              {/* Team Background with Overlay */}
+            {/* Immersive Hero Section with New Team Background */}
+            <section className="relative rounded-[3.5rem] p-12 md:p-20 overflow-hidden shadow-2xl min-h-[550px] flex items-center">
+              {/* Team Background with Refined Premium Overlay */}
               <div 
                 className="absolute inset-0 z-0 scale-105"
                 style={{ 
-                  backgroundImage: "url('https://picsum.photos/seed/costasol-team/1920/1080')",
+                  backgroundImage: `url('${teamImage}')`,
                   backgroundSize: 'cover',
-                  backgroundPosition: 'center',
+                  backgroundPosition: 'center 30%',
                 }}
+                data-ai-hint="company team"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/40" />
-                <div className="absolute inset-0 backdrop-blur-[2px]" />
+                {/* Multi-layered overlay for perfect legibility */}
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-transparent" />
+                <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px]" />
               </div>
               
               <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 w-full">
@@ -61,10 +64,10 @@ export default function Home() {
                     <span className="text-[10px] font-black uppercase tracking-[0.3em]">CostaSol Digital Core</span>
                   </div>
                   <div className="space-y-4">
-                    <h1 className="text-6xl lg:text-8xl font-black text-white tracking-tighter leading-[0.9]">
+                    <h1 className="text-6xl lg:text-8xl font-black text-white tracking-tighter leading-[0.9] drop-shadow-sm">
                       Homi<span className="text-accent">CS</span>
                     </h1>
-                    <p className="text-2xl text-white/70 font-medium max-w-xl leading-relaxed">
+                    <p className="text-2xl text-white/90 font-medium max-w-xl leading-relaxed drop-shadow-sm">
                       Potenciando el talento de CostaSol a través de la innovación inteligente.
                     </p>
                   </div>
