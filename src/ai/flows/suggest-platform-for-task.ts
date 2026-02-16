@@ -45,7 +45,7 @@ const internalPlatforms = [
   },
   {
     name: 'MetriCS', 
-    url: 'https://metrtics.costasol.com.ec', 
+    url: 'https://metrics.costasol.com.ec', 
     description: 'Plataforma de cultura y desempeño organizacional. Incluye estructura, misión/visión, SGD, reuniones RAP y el Rally de Estrellas.',
     users: ['Todos los empleados'],
     valueProp: 'Alineación cultural y seguimiento de metas individuales y colectivas.',
@@ -54,9 +54,9 @@ const internalPlatforms = [
   {
     name: 'PlaniCS', 
     url: 'https://planics.costasol.com.ec', 
-    description: 'Sistema de gestión de tareas integrado con MetriCS y MeetiCS. Soporta creación por voz y asignación inteligente.',
+    description: 'Sistema de gestión de tareas integrado con MetriCS y MeetiCS. Soporta creación por voz e integración con MetriCS y MeetiCS.',
     users: ['Todos los empleados'],
-    valueProp: 'Productividad y ejecución de proyectos.',
+    valueProp: 'Productivity and execution of projects.',
     integrations: ['MetriCS', 'MeetiCS']
   },
   {
@@ -113,14 +113,6 @@ const internalPlatforms = [
     description: 'Registro de avance de contratistas frente a cronogramas para inspectores de campo.',
     users: ['Inspectores de Obra'],
     valueProp: 'Visibilidad semanal del progreso físico de las obras.',
-    integrations: []
-  },
-  {
-    name: 'Biblioteca de Procesos', 
-    url: '/biblioteca', 
-    description: 'Acceso a la documentación oficial, manuales y procedimientos de CostaSol.',
-    users: ['Todos los empleados'],
-    valueProp: 'Cumplimiento normativo y consulta de procesos.',
     integrations: []
   }
 ];

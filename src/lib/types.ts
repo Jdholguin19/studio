@@ -6,6 +6,8 @@ export interface User {
   name: string;
 }
 
+export type ProcessType = 'estratégico' | 'operativo' | 'apoyo';
+
 export interface Platform {
   id: string;
   name: string;
@@ -13,6 +15,7 @@ export interface Platform {
   description: string;
   icon: string;
   category: 'operaciones' | 'ventas' | 'soporte' | 'recursos' | 'especial';
+  isExternal?: boolean;
 }
 
 export interface Process {
@@ -20,6 +23,8 @@ export interface Process {
   name: string;
   icon: string;
   color: string;
+  type: ProcessType;
+  description: string;
 }
 
 export interface DocumentType {
