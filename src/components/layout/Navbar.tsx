@@ -61,7 +61,7 @@ export function Navbar() {
                     const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
                     return (
                       <Link
-                        key={item.href}
+                        key={item.label}
                         href={item.href}
                         className={cn(
                           "flex items-center gap-4 px-5 py-4 rounded-2xl font-bold transition-all",

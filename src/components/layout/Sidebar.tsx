@@ -43,7 +43,7 @@ export function Sidebar() {
       isCollapsed ? "w-[80px]" : "w-[280px]"
     )}>
       <div className="flex flex-col h-full py-6">
-        {/* Brand Header & Toggle (Reposicionado para mejor UX) */}
+        {/* Brand Header & Toggle */}
         <div className="px-4 mb-10 flex items-center justify-between">
           {!isCollapsed ? (
             <Link href="/" className="flex items-center gap-3 overflow-hidden animate-in fade-in slide-in-from-left-4">
@@ -79,7 +79,7 @@ export function Sidebar() {
               const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
               
               return (
-                <Tooltip key={item.href} delayDuration={isCollapsed ? 0 : 999999}>
+                <Tooltip key={item.label} delayDuration={isCollapsed ? 0 : 999999}>
                   <TooltipTrigger asChild>
                     <Link
                       href={item.href}
@@ -110,7 +110,7 @@ export function Sidebar() {
           </TooltipProvider>
         </nav>
 
-        {/* Collapse Toggle Footer (Mantener como opción secundaria o indicador de estado) */}
+        {/* Footer */}
         <div className="px-3 pt-6 border-t border-primary/5">
            <p className={cn("text-center text-[8px] font-black uppercase tracking-widest text-primary/20 transition-opacity", isCollapsed ? "opacity-0" : "opacity-100")}>
              División Digital v2.4
