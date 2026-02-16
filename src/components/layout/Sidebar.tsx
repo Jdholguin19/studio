@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react';
@@ -11,7 +12,9 @@ import {
   PieChart,
   ChevronLeft,
   ChevronRight,
-  Building2
+  Building2,
+  PanelLeftClose,
+  PanelLeft
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -25,7 +28,7 @@ export function Sidebar() {
   if (!user) return null;
 
   const navItems = [
-    { label: 'Dashboard', icon: LayoutDashboard, href: '/' },
+    { label: 'Ecosistema', icon: LayoutDashboard, href: '/' },
     { label: 'Biblioteca', icon: LibraryBig, href: '/biblioteca' },
   ];
 
@@ -40,19 +43,33 @@ export function Sidebar() {
       isCollapsed ? "w-[80px]" : "w-[280px]"
     )}>
       <div className="flex flex-col h-full py-6">
-        {/* Brand Header */}
-        <div className="px-4 mb-10 overflow-hidden">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="h-12 w-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-lg shrink-0 group transition-transform hover:scale-105 active:scale-95">
-              <Building2 className="h-6 w-6" />
-            </div>
-            {!isCollapsed && (
-              <div className="animate-in fade-in slide-in-from-left-4 duration-500">
-                <h2 className="text-xl font-black text-primary tracking-tighter uppercase">HomiCS</h2>
-                <p className="text-[10px] font-bold text-primary/40 tracking-[0.2em] uppercase -mt-1">CostaSol</p>
+        {/* Brand Header & Toggle (Reposicionado para mejor UX) */}
+        <div className="px-4 mb-10 flex items-center justify-between">
+          {!isCollapsed ? (
+            <Link href="/" className="flex items-center gap-3 overflow-hidden animate-in fade-in slide-in-from-left-4">
+              <div className="h-10 w-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shrink-0">
+                <Building2 className="h-5 w-5" />
               </div>
+              <div className="flex flex-col">
+                <h2 className="text-lg font-black text-primary tracking-tighter uppercase leading-none">HomiCS</h2>
+                <p className="text-[9px] font-bold text-primary/40 tracking-[0.2em] uppercase mt-0.5">CostaSol</p>
+              </div>
+            </Link>
+          ) : (
+            <div className="h-10 w-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg mx-auto">
+              <Building2 className="h-5 w-5" />
+            </div>
+          )}
+          
+          <button 
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            className={cn(
+              "p-2 text-primary/40 hover:text-primary transition-all duration-300",
+              isCollapsed && "absolute -right-3 top-8 bg-white border rounded-full shadow-md z-10"
             )}
-          </Link>
+          >
+            {isCollapsed ? <PanelLeft className="h-4 w-4" /> : <PanelLeftClose className="h-5 w-5" />}
+          </button>
         </div>
 
         {/* Navigation */}
@@ -93,16 +110,11 @@ export function Sidebar() {
           </TooltipProvider>
         </nav>
 
-        {/* Collapse Toggle */}
+        {/* Collapse Toggle Footer (Mantener como opción secundaria o indicador de estado) */}
         <div className="px-3 pt-6 border-t border-primary/5">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="w-full h-12 rounded-2xl bg-primary/5 hover:bg-primary/10 text-primary transition-all duration-300"
-            onClick={() => setIsCollapsed(!isCollapsed)}
-          >
-            {isCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
-          </Button>
+           <p className={cn("text-center text-[8px] font-black uppercase tracking-widest text-primary/20 transition-opacity", isCollapsed ? "opacity-0" : "opacity-100")}>
+             División Digital v2.4
+           </p>
         </div>
       </div>
     </aside>

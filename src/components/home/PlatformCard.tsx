@@ -19,44 +19,53 @@ export function PlatformCard({ platform }: PlatformCardProps) {
   const isByCostaSol = !platform.isExternal;
 
   const content = (
-    <Card className="premium-card group cursor-pointer h-full border border-primary/5 hover:border-primary/10 hover:shadow-2xl hover:-translate-y-3 bg-white transition-all duration-500 rounded-[2.5rem] overflow-hidden">
-      <CardContent className="p-8 flex flex-col items-center text-center space-y-6 relative">
+    <Card className="premium-card group cursor-pointer h-full min-h-[180px] border border-primary/5 hover:border-primary/10 hover:shadow-xl bg-white transition-all duration-300 rounded-[2rem] overflow-hidden">
+      <CardContent className="p-5 flex flex-col items-center text-center space-y-4 relative h-full">
         {/* Origin Indicators */}
         <div className="w-full flex justify-between items-center z-10">
-           <Badge variant="outline" className="text-[8px] uppercase tracking-widest px-3 py-1 border-primary/10 bg-white/80 font-black">
+           <Badge variant="outline" className="text-[7px] uppercase tracking-widest px-2 py-0.5 border-primary/10 bg-white/80 font-black">
             {platform.category}
           </Badge>
           {isByCostaSol ? (
-            <div className="bg-[#AEB8A9] text-primary px-3 py-1 rounded-full text-[8px] font-black tracking-widest flex items-center gap-1 shadow-sm">
+            <div className="bg-[#AEB8A9] text-primary px-2 py-0.5 rounded-full text-[7px] font-black tracking-widest flex items-center gap-1 shadow-sm">
               <Icons.ShieldCheck className="h-2 w-2" />
               BYCOSTASOL
             </div>
           ) : (
-            <div className="bg-destructive/10 text-destructive px-3 py-1 rounded-full text-[8px] font-black tracking-widest shadow-sm">
+            <div className="bg-destructive/10 text-destructive px-2 py-0.5 rounded-full text-[7px] font-black tracking-widest shadow-sm">
               EXTERNO
             </div>
           )}
         </div>
 
-        {/* Icon Container with Custom Colors */}
+        {/* Icon Container (Redimensionado para ahorrar espacio) */}
         <div className={cn(
-          "w-24 h-24 rounded-[2rem] flex items-center justify-center transition-all duration-700 group-hover:rounded-[1.5rem] group-hover:scale-110 group-hover:rotate-6 shadow-xl",
+          "w-16 h-16 rounded-[1.2rem] flex items-center justify-center transition-all duration-500 group-hover:scale-110 shadow-lg",
           isByCostaSol ? "bg-[#AEB8A9]/20 text-[#132F4C]" : "bg-primary text-white"
         )}>
-          <IconComponent className="h-12 w-12" />
+          <IconComponent className="h-8 w-8" />
         </div>
         
-        <div className="space-y-3">
-          <h3 className="text-2xl font-black text-primary tracking-tighter group-hover:text-primary transition-colors">
+        <div className="space-y-1.5 flex-1 flex flex-col justify-center">
+          <h3 className="text-lg font-black text-primary tracking-tighter">
             {platform.name}
           </h3>
-          <p className="text-xs text-muted-foreground font-medium leading-relaxed line-clamp-2 px-4">
-            {platform.description}
-          </p>
+          
+          {/* UX de Descripción con microinteracción de expansión */}
+          <div className="relative group/desc">
+            <p className="text-[10px] text-muted-foreground font-medium leading-relaxed line-clamp-2 px-2 transition-opacity group-hover:opacity-0">
+              {platform.description}
+            </p>
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-white z-20 flex items-center justify-center">
+               <p className="text-[10px] text-primary font-bold leading-tight px-2 scale-95 group-hover:scale-100 transition-transform">
+                {platform.description}
+               </p>
+            </div>
+          </div>
         </div>
 
-        <div className="pt-4 w-full">
-          <div className="h-1.5 w-16 bg-primary/5 group-hover:w-full group-hover:bg-accent transition-all duration-700 rounded-full" />
+        <div className="pt-2 w-full">
+          <div className="h-1 w-10 bg-primary/5 group-hover:w-full group-hover:bg-accent transition-all duration-500 rounded-full" />
         </div>
       </CardContent>
     </Card>
