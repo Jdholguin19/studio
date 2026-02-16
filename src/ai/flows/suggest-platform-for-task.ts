@@ -1,13 +1,12 @@
 'use server';
 /**
- * @fileOverview Un flujo de Genkit que sugiere la plataforma o el proceso interno de CostaSol más relevante según la descripción del usuario y el contexto actual.
- *
- * - suggestPlatformForTask - Función que maneja el proceso de sugerencia.
+ * @fileOverview Un flujo de Genkit que sugiere la plataforma o el proceso interno de CostaSol más relevante.
+ * En el modo biblioteca, actúa como un buscador preciso sobre los documentos reales existentes.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { PROCESSES } from '@/lib/constants';
+import { PROCESSES, MOCK_DOCUMENTS } from '@/lib/constants';
 
 const internalPlatforms = [
   {
@@ -73,12 +72,17 @@ const SuggestPlatformForTaskInputSchema = z.object({
 export type SuggestPlatformForTaskInput = z.infer<typeof SuggestPlatformForTaskInputSchema>;
 
 const SuggestPlatformForTaskOutputSchema = z.object({
-  suggestionType: z.enum(['platform', 'process']).describe('Si la sugerencia es una plataforma de software o un proceso de la biblioteca.'),
+  suggestionType: z.enum(['platform', 'process']).describe('Si la sugerencia es una plataforma o un proceso.'),
   name: z.string().describe('El nombre de la plataforma o proceso sugerido.'),
   url: z.string().describe('La URL de la plataforma o el path del proceso (ej: /biblioteca/ventas).'),
   description: z.string().describe('Explicación de por qué esta es la opción adecuada.'),
   category: z.string().optional().describe('La categoría del proceso (Estratégico, Operativo, Apoyo) si aplica.'),
-  roleRelevance: z.string().describe('Por qué es relevante para el rol probable del usuario.')
+  roleRelevance: z.string().describe('Por qué es relevante para el rol probable del usuario.'),
+  possibleMatches: z.array(z.object({
+    docName: z.string(),
+    processId: z.string(),
+    processName: z.string()
+  })).optional().describe('Lista de documentos encontrados que coinciden con la búsqueda si hay ambigüedad.')
 });
 export type SuggestPlatformForTaskOutput = z.infer<typeof SuggestPlatformForTaskOutputSchema>;
 
@@ -99,16 +103,31 @@ REGLAS DE COMPORTAMIENTO:
 ${JSON.stringify(internalPlatforms, null, 2)}
 En este caso, suggestionType debe ser "platform".
 
-2. Si el contexto es "library": Debes recomendar un PROCESO del mapa de procesos corporativo de la siguiente lista:
-${JSON.stringify(PROCESSES, null, 2)}
-En este caso, suggestionType debe ser "process". La URL debe seguir el formato "/biblioteca/{processId}".
-Identifica claramente si el proceso es Estratégico (Dirección), Operativo (Cadena de Valor) o de Apoyo (Soporte).
+2. Si el contexto es "library": Debes actuar como un buscador de DOCUMENTOS.
+LISTA DE DOCUMENTOS REALES EN EL SISTEMA:
+${JSON.stringify(MOCK_DOCUMENTS.map(d => ({ name: d.name, processId: d.processId })), null, 2)}
+
+LISTA DE PROCESOS:
+${JSON.stringify(PROCESSES.map(p => ({ id: p.id, name: p.name, type: p.type })), null, 2)}
+
+INSTRUCCIONES PARA MODO LIBRARY:
+- Analiza la necesidad del usuario: "{{{taskDescription}}}"
+- Cruza las palabras clave con los DOCUMENTOS REALES listados arriba.
+- Si encuentras UNA coincidencia clara:
+    - suggestionType debe ser "process".
+    - El "name" debe ser el NOMBRE DEL PROCESO donde está el documento.
+    - La "url" debe ser "/biblioteca/{processId}".
+    - En la "description", menciona específicamente el documento encontrado.
+- Si encuentras MÚLTIPLES coincidencias:
+    - Rellena el array "possibleMatches" con los documentos que coinciden.
+    - Elige el más relevante para el resultado principal pero indica que hay más opciones.
+- SI EL DOCUMENTO NO EXISTE en la lista proporcionada:
+    - Informa que no se encontró ese documento específico en el prototipo actual.
+    - No inventes ubicaciones ni redirijas a procesos vacíos.
+- Identifica la categoría del proceso: Estratégico (Dirección), Operativo (Cadena de Valor) o de Apoyo (Soporte).
 
 3. Responde siempre en español latinoamericano.
 4. Sé conciso y profesional.
-5. Si el usuario pregunta por documentos (ej: manuales, políticas), asume que busca un PROCESO en la biblioteca.
-
-NECESIDAD DEL USUARIO: "{{{taskDescription}}}"
 
 Genera la sugerencia en formato JSON.`
 });
