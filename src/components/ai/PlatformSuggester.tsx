@@ -34,14 +34,17 @@ export function PlatformSuggester() {
       setSuggestion(result);
     } catch (err: any) {
       console.error(err);
-      const errorMessage = err.message || 'Error al conectar con la guía.';
-      setError(errorMessage.includes('quota') || errorMessage.includes('429') 
-        ? 'El servicio de IA está saturado temporalmente. Por favor, intenta de nuevo en unos segundos.' 
-        : 'No pude procesar tu solicitud en este momento.');
+      // Manejo específico de errores de cuota (429)
+      const errorMessage = err.message || '';
+      if (errorMessage.includes('429') || errorMessage.toLowerCase().includes('quota')) {
+        setError('El servicio de IA ha alcanzado su límite temporal de consultas. Por favor, intenta de nuevo en un minuto.');
+      } else {
+        setError('No pude procesar tu solicitud en este momento. Por favor, intenta más tarde.');
+      }
       
       toast({
-        title: "Servicio temporalmente no disponible",
-        description: "Se ha alcanzado el límite de consultas. Por favor espera un momento.",
+        title: "Servicio de IA saturado",
+        description: "Se ha alcanzado el límite de consultas gratuitas. Por favor, espera un momento.",
         variant: "destructive",
       });
     } finally {
@@ -131,7 +134,7 @@ export function PlatformSuggester() {
                   </div>
 
                   {error && (
-                    <div className="flex items-start gap-2 p-4 bg-destructive/10 border border-destructive/20 rounded-2xl text-white text-xs">
+                    <div className="flex items-start gap-2 p-4 bg-destructive/10 border border-destructive/20 rounded-2xl text-white text-xs animate-in fade-in slide-in-from-top-1">
                       <AlertCircle className="h-4 w-4 text-destructive shrink-0" />
                       <p>{error}</p>
                     </div>
@@ -209,7 +212,7 @@ export function PlatformSuggester() {
                      </Link>
                    ) : (
                      <a href={suggestion.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 bg-accent text-primary rounded-2xl font-black text-xs hover:scale-[1.02] transition-transform shadow-lg shadow-accent/20">
-                        <span>Acceder plataforma</span>
+                        <span>Acceder a plataforma</span>
                         <ArrowRight className="h-4 w-4" />
                      </a>
                    )}
