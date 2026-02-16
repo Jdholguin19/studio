@@ -140,10 +140,15 @@ const suggestPlatformForTaskFlow = ai.defineFlow(
     outputSchema: SuggestPlatformForTaskOutputSchema
   },
   async (input) => {
-    const {output} = await assistantPrompt(input);
-    if (!output) {
-      throw new Error('No se recibió respuesta del asistente.');
+    try {
+      const {output} = await assistantPrompt(input);
+      if (!output) {
+        throw new Error('No se recibió respuesta del asistente.');
+      }
+      return output;
+    } catch (error: any) {
+      console.error('Error en el flujo de IA:', error);
+      throw error;
     }
-    return output;
   }
 );
