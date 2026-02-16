@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Un flujo de Genkit que sugiere la plataforma o el proceso interno de CostaSol más relevante.
@@ -47,7 +48,7 @@ const internalPlatforms = [
   },
   {
     name: 'SinergiCS', 
-    url: 'https://sinergics.costasol.ec', 
+    url: 'https://sinergics.costasol.com.ec/', 
     description: 'Control de avance de obra para contratistas e inspectores.',
     users: ['Contratistas', 'Inspectores']
   },

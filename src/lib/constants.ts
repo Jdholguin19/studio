@@ -53,7 +53,7 @@ export const PLATFORMS: Platform[] = [
   { 
     id: '7', 
     name: 'SinergiCS', 
-    url: 'https://sinergics.costasol.ec', 
+    url: 'https://sinergics.costasol.com.ec/', 
     description: 'Control de avance de obra para contratistas y fiscalizadores. Seguimiento de Puntos de Control.', 
     icon: 'HardHat', 
     category: 'operaciones' 
