@@ -4,10 +4,11 @@ import React, { useState } from 'react';
 import { suggestPlatformForTask, SuggestPlatformForTaskOutput } from '@/ai/flows/suggest-platform-for-task';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Sparkles, ArrowRight, Loader2, Users, X, Minimize2, Maximize2, Map, Layout, FileSearch, CheckCircle2 } from 'lucide-react';
+import { Sparkles, ArrowRight, Loader2, Users, X, Minimize2, Maximize2, Map, Layout, FileSearch, CheckCircle2, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { toast } from '@/hooks/use-toast';
 
 export function PlatformSuggester() {
   const [task, setTask] = useState('');
@@ -15,6 +16,7 @@ export function PlatformSuggester() {
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(true);
   const [isMinimized, setIsMinimized] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   
   const pathname = usePathname();
   const context = pathname.startsWith('/biblioteca') ? 'library' : 'dashboard';
@@ -23,14 +25,25 @@ export function PlatformSuggester() {
     if (!task.trim()) return;
     setIsLoading(true);
     setSuggestion(null);
+    setError(null);
     try {
       const result = await suggestPlatformForTask({ 
         taskDescription: task,
         context: context as 'dashboard' | 'library'
       });
       setSuggestion(result);
-    } catch (error) {
-      console.error(error);
+    } catch (err: any) {
+      console.error(err);
+      const errorMessage = err.message || 'Error al conectar con la guía.';
+      setError(errorMessage.includes('quota') || errorMessage.includes('429') 
+        ? 'El servicio de IA está saturado temporalmente. Por favor, intenta de nuevo en unos segundos.' 
+        : 'No pude procesar tu solicitud en este momento.');
+      
+      toast({
+        title: "Servicio temporalmente no disponible",
+        description: "Se ha alcanzado el límite de consultas. Por favor espera un momento.",
+        variant: "destructive",
+      });
     } finally {
       setIsLoading(false);
     }
@@ -43,7 +56,7 @@ export function PlatformSuggester() {
         name: match.processName || match.name,
         url: `/biblioteca/${match.processId}`,
         description: `Has seleccionado el documento: ${match.docName}. Este se encuentra dentro del proceso de ${match.processName}.`,
-        possibleMatches: undefined // Limpiamos la lista al seleccionar uno
+        possibleMatches: undefined
       });
     }
   };
@@ -104,7 +117,10 @@ export function PlatformSuggester() {
                       placeholder={context === 'library' ? "Ej: Manual de identidad..." : "Ej: Grabar una reunión..."}
                       className="bg-white/10 border-white/10 text-white placeholder:text-white/30 h-14 rounded-2xl px-5 font-bold focus:ring-accent"
                       value={task}
-                      onChange={(e) => setTask(e.target.value)}
+                      onChange={(e) => {
+                        setTask(e.target.value);
+                        setError(null);
+                      }}
                       onKeyDown={(e) => e.key === 'Enter' && handleSuggest()}
                     />
                     {isLoading && (
@@ -113,6 +129,14 @@ export function PlatformSuggester() {
                       </div>
                     )}
                   </div>
+
+                  {error && (
+                    <div className="flex items-start gap-2 p-4 bg-destructive/10 border border-destructive/20 rounded-2xl text-white text-xs">
+                      <AlertCircle className="h-4 w-4 text-destructive shrink-0" />
+                      <p>{error}</p>
+                    </div>
+                  )}
+
                   <Button 
                     onClick={handleSuggest}
                     disabled={isLoading || !task.trim()}
@@ -129,7 +153,6 @@ export function PlatformSuggester() {
               </>
             ) : (
               <div className="animate-fade-in space-y-5">
-                {/* Posibles coincidencias si existen */}
                 {suggestion.possibleMatches && suggestion.possibleMatches.length > 1 && (
                   <div className="space-y-3">
                     <p className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em] px-2">
@@ -153,7 +176,6 @@ export function PlatformSuggester() {
                   </div>
                 )}
 
-                {/* Resultado Principal */}
                 <div className="bg-white/5 p-6 rounded-[2rem] border border-white/10 relative overflow-hidden group">
                    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
                       {suggestion.suggestionType === 'platform' ? <Layout className="h-12 w-12 text-accent" /> : <Map className="h-12 w-12 text-accent" />}
@@ -197,6 +219,7 @@ export function PlatformSuggester() {
                   onClick={() => {
                     setSuggestion(null);
                     setTask('');
+                    setError(null);
                   }}
                   className="flex items-center justify-center gap-2 text-xs text-white/40 hover:text-white transition-colors w-full p-2 font-bold"
                 >
