@@ -1,20 +1,111 @@
 import { Platform, Process, DocumentType, Document } from './types';
 
 export const PLATFORMS: Platform[] = [
-  { id: '1', name: 'PanoramiCS', url: 'https://3d.costasol.com.ec', description: 'Visualización 3D y tours virtuales.', icon: 'Layers', category: 'operaciones' },
-  { id: '2', name: 'AcademiCS', url: 'https://academics.costasol.com.ec', description: 'Capacitación y formación continua.', icon: 'GraduationCap', category: 'recursos' },
-  { id: '3', name: 'LeadCS', url: 'https://leadcs.costasol.com.ec', description: 'Gestión de prospectos y ventas.', icon: 'Users', category: 'ventas' },
-  { id: '4', name: 'MeetiCS', url: 'https://meetics.costasol.com.ec', description: 'Reserva de salas y reuniones.', icon: 'Calendar', category: 'operaciones' },
-  { id: '5', name: 'MetriCS', url: 'https://metrtics.costasol.com.ec', description: 'Análisis de datos e indicadores.', icon: 'BarChart3', category: 'operaciones' },
-  { id: '6', name: 'PlaniCS', url: 'https://planics.costasol.com.ec', description: 'Planificación de proyectos inmobiliarios.', icon: 'LayoutGrid', category: 'operaciones' },
-  { id: '7', name: 'SinergiCS', url: 'https://sinergics.costasol.ec', description: 'Colaboración y comunicación interna.', icon: 'MessageSquare', category: 'recursos' },
-  { id: '8', name: 'TickeCS', url: 'https://tickecs.costasol.com.ec', description: 'Soporte técnico y mantenimiento.', icon: 'Ticket', category: 'soporte' },
-  { id: '9', name: 'Kissflow', url: 'https://thaliavictoria.kissflow.com', description: 'Automatización de flujos de trabajo.', icon: 'Workflow', category: 'operaciones' },
-  { id: '10', name: 'Cotizador', url: 'https://cotizador.costasol.com.ec', description: 'Generación de proformas y precios.', icon: 'Calculator', category: 'ventas' },
-  { id: '11', name: 'DPE', url: 'https://dpe.costasol.com.ec', description: 'Documentación personal de empleados.', icon: 'FileText', category: 'recursos' },
-  { id: '12', name: 'Tareas Limpieza', url: 'https://activity.costasol.com.ec', description: 'Control de limpieza y mantenimiento.', icon: 'Brush', category: 'soporte' },
-  { id: '13', name: 'Avance Semanal Obra', url: 'https://avances.costasol.com.ec', description: 'Seguimiento de progreso en campo.', icon: 'HardHat', category: 'operaciones' },
-  { id: 'special', name: 'Biblioteca de Procesos', url: '/biblioteca', description: 'Documentación oficial y normativa.', icon: 'LibraryBig', category: 'especial' }
+  { 
+    id: '1', 
+    name: 'PanoramiCS', 
+    url: 'https://3d.costasol.com.ec', 
+    description: 'Mapa virtual 3D interactivo para mostrar proyectos. Actualizado trimestralmente para reducir el ciclo de ventas.', 
+    icon: 'Layers', 
+    category: 'ventas' 
+  },
+  { 
+    id: '2', 
+    name: 'AcademiCS', 
+    url: 'https://academics.costasol.com.ec', 
+    description: 'Plataforma MOOC con IA para capacitación y onboarding. Genera cursos estructurados y bancos de preguntas.', 
+    icon: 'GraduationCap', 
+    category: 'recursos' 
+  },
+  { 
+    id: '3', 
+    name: 'LeadCS', 
+    url: 'https://leadcs.costasol.com.ec', 
+    description: 'Dashboard ejecutivo con KPIs y tendencias para Ventas, Marketing, Servicio al Cliente y Legal.', 
+    icon: 'TrendingUp', 
+    category: 'operaciones' 
+  },
+  { 
+    id: '4', 
+    name: 'MeetiCS', 
+    url: 'https://meetics.costasol.com.ec', 
+    description: 'Grabación de reuniones con IA. Genera resúmenes y compromisos. Integrado con PlaniCS.', 
+    icon: 'Video', 
+    category: 'operaciones' 
+  },
+  { 
+    id: '5', 
+    name: 'MetriCS', 
+    url: 'https://metrtics.costasol.com.ec', 
+    description: 'Gestión del desempeño y cultura. Incluye SGD, reuniones RAP, Hall of Fame y Rally de Estrellas.', 
+    icon: 'Target', 
+    category: 'recursos' 
+  },
+  { 
+    id: '6', 
+    name: 'PlaniCS', 
+    url: 'https://planics.costasol.com.ec', 
+    description: 'Gestión de tareas y cronogramas. Permite creación por voz e integración con MeetiCS y MetriCS.', 
+    icon: 'ClipboardList', 
+    category: 'operaciones' 
+  },
+  { 
+    id: '7', 
+    name: 'SinergiCS', 
+    url: 'https://sinergics.costasol.ec', 
+    description: 'Control de avance de obra para contratistas y fiscalizadores. Seguimiento de Puntos de Control.', 
+    icon: 'HardHat', 
+    category: 'operaciones' 
+  },
+  { 
+    id: '8', 
+    name: 'TickeCS', 
+    url: 'https://tickecs.costasol.com.ec', 
+    description: 'Reporte de incidentes técnicos y emergencias al equipo de Tecnología. Solo para soporte.', 
+    icon: 'Ticket', 
+    category: 'soporte' 
+  },
+  { 
+    id: '9', 
+    name: 'Kissflow', 
+    url: 'https://thaliavictoria.kissflow.com', 
+    description: 'Automatización de flujos de trabajo: pagos, aprobaciones de compras y documentos de clientes.', 
+    icon: 'Workflow', 
+    category: 'operaciones' 
+  },
+  { 
+    id: '10', 
+    name: 'Cotizador', 
+    url: 'https://cotizador.costasol.com.ec', 
+    description: 'Herramienta comercial para generar proformas y propuestas a prospectos.', 
+    icon: 'Calculator', 
+    category: 'ventas' 
+  },
+  { 
+    id: '11', 
+    name: 'DPE', 
+    url: 'https://dpe.costasol.com.ec', 
+    description: 'Seguimiento de fechas de cumplimiento de tareas. Ideal para planificación de urbanismo.', 
+    icon: 'Clock', 
+    category: 'operaciones' 
+  },
+  { 
+    id: '12', 
+    name: 'Tareas Limpieza', 
+    url: 'https://activity.costasol.com.ec', 
+    description: 'Registro de cumplimiento de tareas programadas específicamente para el equipo de Limpieza.', 
+    icon: 'Brush', 
+    category: 'soporte' 
+  },
+  { 
+    id: '13', 
+    name: 'Avance Semanal Obra', 
+    url: 'https://avances.costasol.com.ec', 
+    description: 'App para inspectores. Registro semanal de avance de contratistas frente al cronograma.', 
+    icon: 'CalendarDays', 
+    category: 'operaciones' 
+  },
+  { id: 'special', name: 'Biblioteca de Procesos', url: '/biblioteca', description: 'Documentación oficial y normativa de todos los procesos de CostaSol.', icon: 'LibraryBig', category: 'especial' }
 ];
 
 export const PROCESSES: Process[] = [
