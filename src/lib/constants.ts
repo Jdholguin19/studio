@@ -1,3 +1,4 @@
+
 import { Platform, Process, DocumentType, Document } from './types';
 
 export const PLATFORMS: Platform[] = [
@@ -109,20 +110,31 @@ export const PLATFORMS: Platform[] = [
 ];
 
 export const PROCESSES: Process[] = [
-  // ESTRATÉGICOS
-  { id: 'gerencial', name: 'Gerencial', icon: 'UserCog', color: '#132F4C', type: 'estratégico', description: 'Dirección organizacional, proyectos y legal.' },
-  { id: 'sig', name: 'SIG', icon: 'ShieldCheck', color: '#132F4C', type: 'estratégico', description: 'Documentación, auditoría y mejora continua.' },
-  { id: 'seguridad', name: 'Seguridad', icon: 'ShieldAlert', color: '#132F4C', type: 'estratégico', description: 'Seguridad de la información y física.' },
+  // PROCESOS DE DIRECCIÓN (ESTRATÉGICOS)
+  { id: 'plan-estrategica', name: 'Planificación Estratégica', icon: 'Target', color: '#132F4C', type: 'estratégico', description: 'Dirección y futuro de la organización.' },
+  { id: 'estrategia-finan', name: 'Estrategia Financiera', icon: 'LineChart', color: '#132F4C', type: 'estratégico', description: 'Sostenibilidad y crecimiento económico.' },
+  { id: 'estrategia-mkt', name: 'Estrategia de Marketing', icon: 'Megaphone', color: '#132F4C', type: 'estratégico', description: 'Posicionamiento y marca CostaSol.' },
   
-  // OPERATIVOS (VALUE CHAIN)
-  { id: 'comercial', name: 'Comercial', icon: 'ShoppingCart', color: '#B97A7E', type: 'operativo', description: 'Marketing, preventa, venta y atención al cliente.' },
-  { id: 'operacion', name: 'Operación', icon: 'Settings', color: '#B97A7E', type: 'operativo', description: 'Gestión de productos, talleres e integral de unidades.' },
-  { id: 'transaccion', name: 'Transacción', icon: 'Receipt', color: '#B97A7E', type: 'operativo', description: 'Gestión de cobros y facturación.' },
+  // PROCESOS DE CADENA DE VALOR (OPERATIVOS)
+  { id: 'ventas', name: 'Ventas', icon: 'Handshake', color: '#AEB8A9', type: 'operativo', description: 'Cierre de negocios y gestión comercial.' },
+  { id: 'diseno', name: 'Diseño', icon: 'DraftingCompass', color: '#AEB8A9', type: 'operativo', description: 'Conceptualización y arquitectura.' },
+  { id: 'presupuesto', name: 'Presupuesto', icon: 'Calculator', color: '#AEB8A9', type: 'operativo', description: 'Análisis de costos y recursos.' },
+  { id: 'compras', name: 'Compras', icon: 'ShoppingCart', color: '#AEB8A9', type: 'operativo', description: 'Gestión de suministros y proveedores.' },
+  { id: 'bodega', name: 'Bodega', icon: 'Warehouse', color: '#AEB8A9', type: 'operativo', description: 'Control de inventarios y materiales.' },
+  { id: 'construccion', name: 'Construcción', icon: 'Hammer', color: '#AEB8A9', type: 'operativo', description: 'Ejecución física de proyectos.' },
+  { id: 'fiscalizacion', name: 'Fiscalización', icon: 'CheckSquare', color: '#AEB8A9', type: 'operativo', description: 'Auditoría técnica de obra.' },
+  { id: 'servicio-cliente', name: 'Servicio al Cliente', icon: 'Headset', color: '#AEB8A9', type: 'operativo', description: 'Atención y solución de dudas.' },
+  { id: 'postventa', name: 'Gestión Postventa', icon: 'HeartHandshake', color: '#AEB8A9', type: 'operativo', description: 'Garantía y satisfacción continua.' },
   
-  // APOYO (SUPPORT)
-  { id: 'rrhh', name: 'Recursos Humanos', icon: 'Users', color: '#AEB8A9', type: 'apoyo', description: 'Gestión humana, bienestar y servicio médico.' },
-  { id: 'administracion', name: 'Administración', icon: 'Building', color: '#AEB8A9', type: 'apoyo', description: 'Almacén, contabilidad y servicios generales.' },
-  { id: 'sistemas', name: 'Sistemas', icon: 'Cpu', color: '#AEB8A9', type: 'apoyo', description: 'Soporte, infraestructura y plataformas.' },
+  // PROCESOS DE SOPORTE (APOYO)
+  { id: 'legal', name: 'Gestión Legal', icon: 'Gavel', color: '#B97A7E', type: 'apoyo', description: 'Cumplimiento normativo y contratos.' },
+  { id: 'sistemas', name: 'Gestión y Mantenimiento de Sistemas', icon: 'Cpu', color: '#B97A7E', type: 'apoyo', description: 'Infraestructura tecnológica y HomiCS.' },
+  { id: 'contabilidad', name: 'Contabilidad', icon: 'Receipt', color: '#B97A7E', type: 'apoyo', description: 'Registro y control financiero.' },
+  { id: 'maquinaria', name: 'Mantenimiento de Maquinaria', icon: 'Truck', color: '#B97A7E', type: 'apoyo', description: 'Estado óptimo de flota y equipos.' },
+  { id: 'credito', name: 'Crédito y Cobranzas', icon: 'Wallet', color: '#B97A7E', type: 'apoyo', description: 'Recuperación de cartera y pagos.' },
+  { id: 'administracion', name: 'Administración', icon: 'Building', color: '#B97A7E', type: 'apoyo', description: 'Servicios corporativos generales.' },
+  { id: 'ciudadela', name: 'Mantenimiento de Ciudadela', icon: 'Trees', color: '#B97A7E', type: 'apoyo', description: 'Cuidado de áreas comunes y urbanismo.' },
+  { id: 'control-interno', name: 'Control Interno y Procesos', icon: 'ShieldCheck', color: '#B97A7E', type: 'apoyo', description: 'Auditoría de procesos y SIG.' },
 ];
 
 export const DOCUMENT_TYPES: DocumentType[] = [
@@ -135,8 +147,8 @@ export const DOCUMENT_TYPES: DocumentType[] = [
 ];
 
 export const MOCK_DOCUMENTS: Document[] = [
-  { id: 'd1', processId: 'comercial', typeId: 'procedimientos', name: 'Procedimiento de Cierre de Venta', version: 'v2.1', updateDate: '2024-02-15', responsible: 'Juan Pérez', status: 'Vigente', url: '#' },
-  { id: 'd2', processId: 'comercial', typeId: 'politicas', name: 'Política de Descuentos Especiales', version: 'v1.0', updateDate: '2023-11-20', responsible: 'María López', status: 'Vigente', url: '#' },
-  { id: 'd3', processId: 'operacion', typeId: 'instructivos', name: 'Instructivo de Seguridad en Obra', version: 'v3.0', updateDate: '2024-01-10', responsible: 'Carlos Ruiz', status: 'Vigente', url: '#' },
-  { id: 'd4', processId: 'gerencial', typeId: 'manuales', name: 'Manual de Identidad Visual Proyectos', version: 'v1.5', updateDate: '2024-03-01', responsible: 'Ana García', status: 'Vigente', url: '#' },
+  { id: 'd1', processId: 'ventas', typeId: 'procedimientos', name: 'Procedimiento de Cierre de Venta', version: 'v2.1', updateDate: '2024-02-15', responsible: 'Juan Pérez', status: 'Vigente', url: '#' },
+  { id: 'd2', processId: 'ventas', typeId: 'politicas', name: 'Política de Descuentos Especiales', version: 'v1.0', updateDate: '2023-11-20', responsible: 'María López', status: 'Vigente', url: '#' },
+  { id: 'd3', processId: 'construccion', typeId: 'instructivos', name: 'Instructivo de Seguridad en Obra', version: 'v3.0', updateDate: '2024-01-10', responsible: 'Carlos Ruiz', status: 'Vigente', url: '#' },
+  { id: 'd4', processId: 'plan-estrategica', typeId: 'manuales', name: 'Manual de Identidad Visual Proyectos', version: 'v1.5', updateDate: '2024-03-01', responsible: 'Ana García', status: 'Vigente', url: '#' },
 ];

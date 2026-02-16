@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "team-background",
+      "description": "Equipo de colaboradores de CostaSol trabajando juntos",
+      "imageUrl": "https://images.unsplash.com/photo-1568992687947-868a62a9f521?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMHRlYW18ZW58MHx8fHwxNzcxMTg5NDYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business team"
+    }
+  ]
 }
