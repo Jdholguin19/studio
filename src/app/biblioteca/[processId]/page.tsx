@@ -1,46 +1,87 @@
-
 "use client"
 
 import React, { useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
+import { useData } from '@/hooks/use-data';
 import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar } from '@/components/layout/Sidebar';
-import { PROCESSES, DOCUMENT_TYPES, MOCK_DOCUMENTS } from '@/lib/constants';
+import { DOCUMENT_TYPES } from '@/lib/constants';
 import * as Icons from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { toast } from '@/hooks/use-toast';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Plus, Edit2, ExternalLink, FileX, User, Trash2 } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function ProcessDetailPage() {
   const { processId } = useParams();
   const router = useRouter();
   const { user } = useAuth();
+  const { processes, documents, setDocuments } = useData();
   const [selectedTypeId, setSelectedTypeId] = useState<string | null>(null);
+  
+  // Admin State
+  const [isDocModalOpen, setIsDocModalOpen] = useState(false);
+  const [editingDoc, setEditingDoc] = useState<any>(null);
+
+  const isAdmin = user?.role === 'Administrador';
 
   const process = useMemo(() => 
-    PROCESSES.find(p => p.id === processId), 
-    [processId]
+    processes.find(p => p.id === processId), 
+    [processes, processId]
   );
 
   const filteredDocuments = useMemo(() => 
-    MOCK_DOCUMENTS.filter(doc => doc.processId === processId && (selectedTypeId ? doc.typeId === selectedTypeId : true)),
-    [processId, selectedTypeId]
+    documents.filter(doc => 
+      doc.processId === processId && 
+      (selectedTypeId ? doc.typeId === selectedTypeId : true) &&
+      (!doc.hidden || isAdmin)
+    ),
+    [documents, processId, selectedTypeId, isAdmin]
   );
 
   const handleDocClick = (docUrl: string) => {
-    if (docUrl === '#') {
+    if (!docUrl || docUrl === '#') {
       toast({
-        title: "Acceso a SharePoint",
-        description: "En un entorno real, esto redirigiría al documento en SharePoint.",
-        variant: "default",
+        title: "Enlace no configurado",
+        description: "El administrador aún no ha configurado el enlace a SharePoint para este documento.",
+        variant: "destructive",
       });
     } else {
       window.open(docUrl, '_blank');
     }
+  };
+
+  const handleSaveDocument = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const docData = {
+      id: editingDoc?.id || Math.random().toString(36).substr(2, 9),
+      processId: processId as string,
+      typeId: formData.get('typeId') as string,
+      name: formData.get('name') as string,
+      version: formData.get('version') as string,
+      updateDate: new Date().toISOString().split('T')[0],
+      responsible: formData.get('responsible') as string,
+      status: 'Vigente' as const,
+      url: formData.get('url') as string
+    };
+
+    if (editingDoc) {
+      setDocuments(prev => prev.map(d => d.id === editingDoc.id ? docData : d));
+      toast({ title: "Documento actualizado" });
+    } else {
+      setDocuments(prev => [...prev, docData]);
+      toast({ title: "Documento creado" });
+    }
+    setIsDocModalOpen(false);
+    setEditingDoc(null);
   };
 
   if (!user || !process) return null;
@@ -77,10 +118,60 @@ export default function ProcessDetailPage() {
                 </div>
               </div>
               
-              {user.role === 'Administrador' && (
-                <Button className="rounded-2xl gap-2 h-12 px-6 shadow-lg">
-                  <Icons.Plus className="h-4 w-4" /> Agregar Documento
-                </Button>
+              {isAdmin && (
+                <Dialog open={isDocModalOpen} onOpenChange={(open) => {
+                  setIsDocModalOpen(open);
+                  if (!open) setEditingDoc(null);
+                }}>
+                  <DialogTrigger asChild>
+                    <Button className="rounded-2xl gap-2 h-12 px-6 shadow-lg bg-primary text-white">
+                      <Plus className="h-4 w-4" /> Agregar Documento
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl max-w-lg">
+                    <DialogHeader>
+                      <DialogTitle className="text-2xl font-black text-primary">
+                        {editingDoc ? 'Editar Documento' : 'Nuevo Documento'}
+                      </DialogTitle>
+                    </DialogHeader>
+                    <form onSubmit={handleSaveDocument} className="space-y-4 pt-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label className="text-[10px] font-black uppercase tracking-widest">Nombre del Documento</Label>
+                          <Input name="name" defaultValue={editingDoc?.name} className="rounded-xl" required />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-[10px] font-black uppercase tracking-widest">Tipo</Label>
+                          <Select name="typeId" defaultValue={editingDoc?.typeId || DOCUMENT_TYPES[0].id}>
+                            <SelectTrigger className="rounded-xl">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="rounded-xl">
+                              {DOCUMENT_TYPES.map(t => (
+                                <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label className="text-[10px] font-black uppercase tracking-widest">Versión (ej: v1.0)</Label>
+                          <Input name="version" defaultValue={editingDoc?.version} className="rounded-xl" required />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-[10px] font-black uppercase tracking-widest">Responsable</Label>
+                          <Input name="responsible" defaultValue={editingDoc?.responsible} className="rounded-xl" required />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-[10px] font-black uppercase tracking-widest">Enlace SharePoint / URL</Label>
+                        <Input name="url" defaultValue={editingDoc?.url} placeholder="https://..." className="rounded-xl" />
+                      </div>
+                      <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold mt-4">Guardar Documento</Button>
+                    </form>
+                  </DialogContent>
+                </Dialog>
               )}
             </div>
 
@@ -120,15 +211,14 @@ export default function ProcessDetailPage() {
                 </h3>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
                 {filteredDocuments.length > 0 ? (
                   filteredDocuments.map((doc) => (
                     <Card 
                       key={doc.id} 
-                      className="premium-card cursor-pointer group hover:border-primary/20 border border-primary/5 bg-white shadow-sm rounded-[2.5rem] overflow-hidden transition-all duration-300"
-                      onClick={() => handleDocClick(doc.url)}
+                      className="premium-card cursor-pointer group hover:border-primary/20 border border-primary/5 bg-white shadow-sm rounded-[2.5rem] overflow-hidden transition-all duration-300 relative"
                     >
-                      <CardContent className="p-8 space-y-6">
+                      <CardContent className="p-8 space-y-6" onClick={() => handleDocClick(doc.url)}>
                         <div className="flex justify-between items-start">
                           <div className="p-3 bg-primary/5 rounded-2xl text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                             {(Icons as any)[DOCUMENT_TYPES.find(t => t.id === doc.typeId)?.icon || 'FileText'] ? 
@@ -152,21 +242,36 @@ export default function ProcessDetailPage() {
 
                         <div className="pt-6 border-t border-primary/5 flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <Icons.User className="h-3 w-3 text-primary/40" />
+                            <User className="h-3 w-3 text-primary/40" />
                             <span className="text-[9px] font-black text-primary/40 uppercase tracking-widest truncate max-w-[120px]">
                               Resp: {doc.responsible}
                             </span>
                           </div>
                           <div className="p-2 rounded-xl bg-accent text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-4 group-hover:translate-x-0">
-                            <Icons.ExternalLink className="h-4 w-4" />
+                            <ExternalLink className="h-4 w-4" />
                           </div>
                         </div>
                       </CardContent>
+
+                      {isAdmin && (
+                        <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                          <button 
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setEditingDoc(doc);
+                              setIsDocModalOpen(true);
+                            }}
+                            className="p-2 bg-primary/90 text-white rounded-xl shadow-lg hover:bg-primary"
+                          >
+                            <Edit2 className="h-3 w-3" />
+                          </button>
+                        </div>
+                      )}
                     </Card>
                   ))
                 ) : (
                   <div className="col-span-full py-24 text-center border-2 border-dashed border-primary/5 rounded-[3rem] bg-primary/[0.01]">
-                    <Icons.FileX className="h-12 w-12 text-primary/10 mx-auto mb-4" />
+                    <FileX className="h-12 w-12 text-primary/10 mx-auto mb-4" />
                     <p className="text-sm font-bold text-primary/20 uppercase tracking-[0.2em]">Sin documentos en esta categoría</p>
                   </div>
                 )}

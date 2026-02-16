@@ -16,6 +16,7 @@ export interface Platform {
   icon: string;
   category: 'operaciones' | 'ventas' | 'soporte' | 'recursos' | 'especial';
   isExternal?: boolean;
+  hidden?: boolean;
 }
 
 export interface Process {
@@ -25,6 +26,7 @@ export interface Process {
   color: string;
   type: ProcessType;
   description: string;
+  hidden?: boolean;
 }
 
 export interface DocumentType {
@@ -44,4 +46,14 @@ export interface Document {
   responsible: string;
   status: 'Vigente' | 'Obsoleto';
   url: string;
+  hidden?: boolean;
+}
+
+export interface AppSettings {
+  welcomeTitle: string;
+  welcomeSubtitle: string;
+  welcomeImage: string;
+  valueChainInput: string;
+  valueChainOutput: string;
+  products: string[];
 }
