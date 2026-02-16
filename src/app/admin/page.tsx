@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react';
@@ -14,10 +15,7 @@ import {
   YAxis, 
   CartesianGrid, 
   Tooltip, 
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell
+  ResponsiveContainer
 } from 'recharts';
 
 export default function AdminPage() {
@@ -36,7 +34,7 @@ export default function AdminPage() {
   }
 
   const stats = [
-    { label: 'Plataformas', value: PLATFORMS.length, icon: Icons.Grid3X3, color: 'text-primary' },
+    { label: 'Plataformas', value: PLATFORMS.length, icon: Icons.LayoutGrid, color: 'text-primary' },
     { label: 'Procesos', value: PROCESSES.length, icon: Icons.Network, color: 'text-accent-foreground' },
     { label: 'Documentos', value: MOCK_DOCUMENTS.length, icon: Icons.FileText, color: 'text-primary' },
     { label: 'Obsoletos', value: 0, icon: Icons.History, color: 'text-destructive' },

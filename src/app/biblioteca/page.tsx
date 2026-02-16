@@ -11,7 +11,7 @@ import * as Icons from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { Sparkles, ArrowRight, ArrowLeft, ArrowDown, ShieldCheck, Zap, HeartHandshake, Package } from 'lucide-react';
+import { Sparkles, ArrowRight, ArrowLeft, ArrowDown, ShieldCheck, Zap, HeartHandshake, Package, Users, Smile } from 'lucide-react';
 import { PlatformSuggester } from '@/components/ai/PlatformSuggester';
 
 export default function BibliotecaPage() {
@@ -85,7 +85,7 @@ export default function BibliotecaPage() {
                 <div className="flex flex-col md:flex-row gap-8 items-stretch">
                    {/* Input Section */}
                    <div className="md:w-48 bg-primary rounded-[3rem] p-8 flex flex-col items-center justify-center text-center gap-4 shadow-xl shrink-0">
-                      <Icons.UserFocus className="h-8 w-8 text-accent" />
+                      <Users className="h-8 w-8 text-accent" />
                       <p className="text-[10px] font-black text-white uppercase tracking-widest leading-relaxed">
                         Necesidades y Expectativas de Clientes
                       </p>
@@ -111,7 +111,7 @@ export default function BibliotecaPage() {
 
                    {/* Output Section */}
                    <div className="md:w-48 bg-accent rounded-[3rem] p-8 flex flex-col items-center justify-center text-center gap-4 shadow-xl shrink-0">
-                      <Icons.Smile className="h-8 w-8 text-primary" />
+                      <Smile className="h-8 w-8 text-primary" />
                       <p className="text-[10px] font-black text-primary uppercase tracking-widest leading-relaxed">
                         Satisfacción de Clientes
                       </p>
@@ -160,7 +160,6 @@ export default function BibliotecaPage() {
           </div>
         </main>
         
-        {/* Assistant remains accessible here too */}
         <PlatformSuggester />
       </div>
     </div>
