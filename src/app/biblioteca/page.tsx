@@ -11,7 +11,18 @@ import * as Icons from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { Sparkles, ArrowRight, ArrowLeft, ArrowDown, ShieldCheck, Zap, HeartHandshake, Package, Users, Smile } from 'lucide-react';
+import { 
+  ArrowRight, 
+  ArrowLeft, 
+  ArrowDown, 
+  ShieldCheck, 
+  Zap, 
+  HeartHandshake, 
+  Package, 
+  Users, 
+  Smile,
+  UserRound
+} from 'lucide-react';
 import { PlatformSuggester } from '@/components/ai/PlatformSuggester';
 
 export default function BibliotecaPage() {
@@ -77,7 +88,6 @@ export default function BibliotecaPage() {
 
               {/* 2. PROCESOS DE CADENA DE VALOR (CORE) */}
               <div className="space-y-12 relative">
-                {/* Visual Flow Indicators */}
                 <div className="absolute -top-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-20">
                    <ArrowDown className="h-10 w-10 animate-bounce" />
                 </div>
@@ -85,7 +95,7 @@ export default function BibliotecaPage() {
                 <div className="flex flex-col md:flex-row gap-8 items-stretch">
                    {/* Input Section */}
                    <div className="md:w-48 bg-primary rounded-[3rem] p-8 flex flex-col items-center justify-center text-center gap-4 shadow-xl shrink-0">
-                      <Users className="h-8 w-8 text-accent" />
+                      <UserRound className="h-8 w-8 text-accent" />
                       <p className="text-[10px] font-black text-white uppercase tracking-widest leading-relaxed">
                         Necesidades y Expectativas de Clientes
                       </p>
