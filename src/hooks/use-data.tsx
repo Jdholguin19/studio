@@ -1,8 +1,8 @@
 "use client"
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Platform, Process, Document, AppSettings } from '@/lib/types';
-import { PLATFORMS, PROCESSES, MOCK_DOCUMENTS } from '@/lib/constants';
+import { Platform, Process, Document, AppSettings, ProcessCategory, DocumentType } from '@/lib/types';
+import { PLATFORMS, PROCESSES, MOCK_DOCUMENTS, PROCESS_CATEGORIES, DOCUMENT_TYPES } from '@/lib/constants';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface DataContextType {
@@ -28,6 +28,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
     welcomeImage: PlaceHolderImages.find(img => img.id === 'team-background')?.imageUrl || '',
     valueChainInput: 'NECESIDADES Y EXPECTATIVAS DE CLIENTES',
     valueChainOutput: 'SATISFACCIÓN DE CLIENTES',
+    platformCategories: ['TODOS', 'VENTAS', 'OPERACIONES', 'RECURSOS', 'SOPORTE'],
+    processCategories: PROCESS_CATEGORIES,
+    documentTypes: DOCUMENT_TYPES,
+    collaborators: ['Juan Pérez', 'María López', 'Carlos Ruiz', 'Ana García', 'Roberto Sánchez', 'Elena Torres'],
     products: ['CASAS', 'DEPARTAMENTOS', 'TERRENOS', 'ESTABLECIMIENTOS COMERCIALES']
   });
 

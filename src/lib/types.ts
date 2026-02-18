@@ -7,16 +7,18 @@ export interface User {
 }
 
 export type ProcessType = 'estratégico' | 'operativo' | 'apoyo';
+export type PlatformStatus = 'active' | 'maintenance' | 'hidden';
 
 export interface Platform {
   id: string;
   name: string;
   url: string;
-  description: string;
+  description: string; // Descripción corta para UI
+  aiContext?: string;   // Contexto extendido para el asistente de IA
   icon: string;
-  category: 'operaciones' | 'ventas' | 'soporte' | 'recursos' | 'especial';
+  category: string;
   isExternal?: boolean;
-  hidden?: boolean;
+  status: PlatformStatus;
 }
 
 export interface Process {
@@ -24,9 +26,16 @@ export interface Process {
   name: string;
   icon: string;
   color: string;
-  type: ProcessType;
+  typeId: string; // Referencia a la categoría
   description: string;
   hidden?: boolean;
+}
+
+export interface ProcessCategory {
+  id: string;
+  name: string;
+  label: string;
+  color: string;
 }
 
 export interface DocumentType {
@@ -55,5 +64,8 @@ export interface AppSettings {
   welcomeImage: string;
   valueChainInput: string;
   valueChainOutput: string;
-  products: string[];
+  platformCategories: string[];
+  processCategories: ProcessCategory[];
+  documentTypes: DocumentType[];
+  collaborators: string[];
 }
