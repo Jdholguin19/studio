@@ -44,9 +44,9 @@ export default function BibliotecaPage() {
 
   const isAdmin = user.role === 'Administrador';
 
-  const strategicProcesses = processes.filter(p => p.type === 'estratégico' && (!p.hidden || isAdmin));
-  const operativeProcesses = processes.filter(p => p.type === 'operativo' && (!p.hidden || isAdmin));
-  const supportProcesses = processes.filter(p => p.type === 'apoyo' && (!p.hidden || isAdmin));
+  const strategicProcesses = processes.filter(p => p.typeId === 'estratégico' && (!p.hidden || isAdmin));
+  const operativeProcesses = processes.filter(p => p.typeId === 'operativo' && (!p.hidden || isAdmin));
+  const supportProcesses = processes.filter(p => p.typeId === 'apoyo' && (!p.hidden || isAdmin));
 
   const handleSaveProcess = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,7 +54,7 @@ export default function BibliotecaPage() {
     const processData = {
       id: editingProcess?.id || Math.random().toString(36).substr(2, 9),
       name: formData.get('name') as string,
-      type: formData.get('type') as any,
+      typeId: formData.get('typeId') as string,
       description: formData.get('description') as string,
       icon: formData.get('icon') as string || 'FileText',
       color: formData.get('color') as string || '#132F4C'
@@ -88,12 +88,12 @@ export default function BibliotecaPage() {
       <Sidebar />
       <div className="flex-1 flex flex-col min-w-0 relative">
         <Navbar />
-        <main className="flex-1 overflow-y-auto p-4 md:p-8 scrollbar-hide">
-          <div className="max-w-7xl mx-auto space-y-8 animate-fade-in pb-12">
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 scrollbar-hide">
+          <div className="max-w-7xl mx-auto space-y-6 animate-fade-in pb-12">
             
             {/* Header Section */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <button 
                   onClick={() => router.back()}
                   className="group flex items-center gap-2 text-primary/40 hover:text-primary transition-colors text-[9px] font-black uppercase tracking-[0.2em]"
@@ -102,8 +102,8 @@ export default function BibliotecaPage() {
                   Volver
                 </button>
                 <div className="space-y-0.5">
-                  <h1 className="text-3xl md:text-4xl font-black tracking-tighter text-primary">Mapa de Procesos</h1>
-                  <p className="text-xs md:text-sm text-primary/50 font-medium">Arquitectura Normativa y Operativa de CostaSol</p>
+                  <h1 className="text-3xl font-black tracking-tighter text-primary">Mapa de Procesos</h1>
+                  <p className="text-xs text-primary/50 font-medium">Arquitectura Normativa de CostaSol</p>
                 </div>
               </div>
 
@@ -111,13 +111,13 @@ export default function BibliotecaPage() {
                 <div className="flex gap-2">
                   <Dialog open={isSettingsModalOpen} onOpenChange={setIsSettingsModalOpen}>
                     <DialogTrigger asChild>
-                      <Button variant="outline" className="rounded-2xl gap-2 font-bold text-xs">
-                        <Icons.Settings2 className="h-4 w-4" /> Ajustar Etiquetas
+                      <Button variant="outline" className="rounded-2xl gap-2 font-bold text-[10px] h-10">
+                        <Icons.Settings2 className="h-4 w-4" /> Etiquetas
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl">
                       <DialogHeader>
-                        <DialogTitle className="text-2xl font-black text-primary">Etiquetas Estratégicas</DialogTitle>
+                        <DialogTitle className="text-2xl font-black text-primary">Configurar Cadena</DialogTitle>
                       </DialogHeader>
                       <form onSubmit={handleSaveSettings} className="space-y-4 pt-4">
                         <div className="space-y-2">
@@ -138,43 +138,43 @@ export default function BibliotecaPage() {
                     if (!open) setEditingProcess(null);
                   }}>
                     <DialogTrigger asChild>
-                      <Button className="bg-primary text-white rounded-2xl gap-2 font-bold text-xs h-12 px-6">
+                      <Button className="bg-primary text-white rounded-2xl gap-2 font-bold text-[10px] h-10 px-5">
                         <Plus className="h-4 w-4" /> Nuevo Proceso
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl max-w-lg">
                       <DialogHeader>
                         <DialogTitle className="text-2xl font-black text-primary">
-                          {editingProcess ? 'Editar Proceso' : 'Añadir Proceso'}
+                          {editingProcess ? 'Configurar Proceso' : 'Añadir Proceso'}
                         </DialogTitle>
                       </DialogHeader>
                       <form onSubmit={handleSaveProcess} className="space-y-4 pt-4">
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-4">
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Nombre</Label>
-                            <Input name="name" defaultValue={editingProcess?.name} className="rounded-xl" required />
+                            <Label className="text-[10px] font-black uppercase tracking-widest">Nombre del Proceso</Label>
+                            <Input name="name" defaultValue={editingProcess?.name} className="rounded-xl h-12 w-full text-md font-bold" required />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Categoría</Label>
-                            <Select name="type" defaultValue={editingProcess?.type || 'operativo'}>
-                              <SelectTrigger className="rounded-xl">
+                            <Label className="text-[10px] font-black uppercase tracking-widest">Categoría Estratégica</Label>
+                            <Select name="typeId" defaultValue={editingProcess?.typeId || 'operativo'}>
+                              <SelectTrigger className="rounded-xl h-12">
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent className="rounded-xl">
-                                <SelectItem value="estratégico">Dirección (Estratégico)</SelectItem>
-                                <SelectItem value="operativo">Cadena de Valor (Operativo)</SelectItem>
-                                <SelectItem value="apoyo">Soporte (Apoyo)</SelectItem>
+                                {settings.processCategories.map(cat => (
+                                  <SelectItem key={cat.id} value={cat.id}>{cat.name} ({cat.label})</SelectItem>
+                                ))}
                               </SelectContent>
                             </Select>
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase tracking-widest">Descripción</Label>
+                          <Label className="text-[10px] font-black uppercase tracking-widest">Descripción Funcional</Label>
                           <Textarea name="description" defaultValue={editingProcess?.description} className="rounded-xl min-h-[80px]" required />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Color Hex</Label>
+                            <Label className="text-[10px] font-black uppercase tracking-widest">Color Institucional (Hex)</Label>
                             <Input name="color" defaultValue={editingProcess?.color || '#132F4C'} placeholder="#000000" className="rounded-xl" />
                           </div>
                           <div className="space-y-2">
@@ -182,7 +182,7 @@ export default function BibliotecaPage() {
                             <Input name="icon" defaultValue={editingProcess?.icon || 'FileText'} placeholder="Target, Zap, etc." className="rounded-xl" />
                           </div>
                         </div>
-                        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Proceso</Button>
+                        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Cambios</Button>
                       </form>
                     </DialogContent>
                   </Dialog>
@@ -191,10 +191,10 @@ export default function BibliotecaPage() {
             </div>
 
             {/* MAP VISUAL ARCHITECTURE */}
-            <div className="relative space-y-10">
+            <div className="relative space-y-8">
               
               {/* 1. PROCESOS DE DIRECCIÓN */}
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <div className="flex items-center gap-4">
                   <div className="px-5 py-2 bg-[#132F4C] text-white rounded-full flex items-center gap-3 shadow-lg border border-white/10 shrink-0">
                     <ShieldCheck className="h-4 w-4 text-accent" />
@@ -202,7 +202,7 @@ export default function BibliotecaPage() {
                   </div>
                   <div className="h-px flex-1 bg-primary/10" />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   {strategicProcesses.map((p) => (
                     <ProcessCard key={p.id} process={p} isAdmin={isAdmin} onEdit={() => {
                       setEditingProcess(p);
@@ -213,10 +213,10 @@ export default function BibliotecaPage() {
               </div>
 
               {/* 2. PROCESOS DE CADENA DE VALOR (CORE) */}
-              <div className="space-y-8 relative">
-                <div className="flex flex-col lg:flex-row gap-6 items-stretch">
+              <div className="space-y-6 relative">
+                <div className="flex flex-col lg:flex-row gap-4 items-stretch">
                    {/* Input Section */}
-                   <div className="lg:w-40 bg-primary rounded-[2.5rem] p-6 flex flex-col items-center justify-center text-center gap-4 shadow-xl shrink-0 border border-white/10">
+                   <div className="lg:w-32 bg-primary rounded-[2.5rem] p-5 flex flex-col items-center justify-center text-center gap-4 shadow-xl shrink-0 border border-white/10">
                       <UserRound className="h-6 w-6 text-accent" />
                       <p className="text-[8px] font-black text-white uppercase tracking-widest leading-tight">
                         {settings.valueChainInput}
@@ -224,7 +224,7 @@ export default function BibliotecaPage() {
                    </div>
 
                    {/* Core Processes Group */}
-                   <div className="flex-1 space-y-6">
+                   <div className="flex-1 space-y-4">
                       <div className="flex items-center gap-4">
                         <div className="px-5 py-2 bg-[#AEB8A9] text-[#132F4C] rounded-full flex items-center gap-3 shadow-lg border border-primary/5 shrink-0">
                           <Zap className="h-4 w-4" />
@@ -233,7 +233,7 @@ export default function BibliotecaPage() {
                         <div className="h-px flex-1 bg-primary/10" />
                       </div>
                       
-                      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                         {operativeProcesses.map((p) => (
                           <ProcessCard key={p.id} process={p} isAdmin={isAdmin} onEdit={() => {
                             setEditingProcess(p);
@@ -244,7 +244,7 @@ export default function BibliotecaPage() {
                    </div>
 
                    {/* Output Section */}
-                   <div className="lg:w-40 bg-accent rounded-[2.5rem] p-6 flex flex-col items-center justify-center text-center gap-4 shadow-xl shrink-0 border border-primary/5">
+                   <div className="lg:w-32 bg-accent rounded-[2.5rem] p-5 flex flex-col items-center justify-center text-center gap-4 shadow-xl shrink-0 border border-primary/5">
                       <Smile className="h-6 w-6 text-primary" />
                       <p className="text-[8px] font-black text-primary uppercase tracking-widest leading-tight">
                         {settings.valueChainOutput}
@@ -254,7 +254,7 @@ export default function BibliotecaPage() {
               </div>
 
               {/* 3. PROCESOS DE SOPORTE */}
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <div className="flex items-center gap-4">
                   <div className="px-5 py-2 bg-[#B97A7E] text-white rounded-full flex items-center gap-3 shadow-lg border border-white/10 shrink-0">
                     <HeartHandshake className="h-4 w-4" />
@@ -262,7 +262,7 @@ export default function BibliotecaPage() {
                   </div>
                   <div className="h-px flex-1 bg-primary/10" />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3">
                   {supportProcesses.map((p) => (
                     <ProcessCard key={p.id} process={p} isAdmin={isAdmin} onEdit={() => {
                       setEditingProcess(p);
@@ -289,16 +289,16 @@ function ProcessCard({ process, isAdmin, onEdit }: { process: any, isAdmin: bool
     <div className="group relative h-full">
       <Link href={`/biblioteca/${process.id}`} className="block h-full">
         <Card className="premium-card bg-white border border-primary/5 hover:border-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 rounded-[2rem] overflow-hidden h-full">
-          <CardContent className="p-5 flex flex-col h-full">
-            <div className="flex flex-row items-center gap-5 flex-1 text-left min-w-0">
+          <CardContent className="p-4 flex flex-col h-full">
+            <div className="flex flex-row items-center gap-4 flex-1 text-left min-w-0">
               <div 
-                className="w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-md shrink-0"
+                className="w-10 h-10 md:w-12 md:h-12 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-md shrink-0"
                 style={{ backgroundColor: `${process.color}15`, color: process.color }}
               >
-                <IconComponent className="h-6 w-6 md:h-7 md:h-7" />
+                <IconComponent className="h-5 w-5 md:h-6 md:h-6" />
               </div>
               <div className="space-y-0.5 min-w-0 flex-1">
-                <h3 className="text-[11px] md:text-xs font-black text-primary tracking-tight group-hover:text-accent transition-colors leading-tight">
+                <h3 className="text-[11px] md:text-xs font-black text-primary tracking-tight group-hover:text-accent transition-colors leading-tight truncate">
                   {process.name}
                 </h3>
                 <p className="text-[8px] text-muted-foreground/60 font-bold uppercase tracking-widest leading-tight line-clamp-2">
@@ -306,8 +306,8 @@ function ProcessCard({ process, isAdmin, onEdit }: { process: any, isAdmin: bool
                 </p>
               </div>
             </div>
-            <div className="pt-3 flex items-center justify-end gap-1.5 text-primary/10 group-hover:text-primary transition-all duration-300">
-              <span className="text-[8px] font-black uppercase tracking-widest">Abrir</span>
+            <div className="pt-2 flex items-center justify-end gap-1 text-primary/10 group-hover:text-primary transition-all duration-300">
+              <span className="text-[8px] font-black uppercase tracking-widest">Explorar</span>
               <ArrowRight className="h-3 w-3" />
             </div>
           </CardContent>
@@ -320,7 +320,7 @@ function ProcessCard({ process, isAdmin, onEdit }: { process: any, isAdmin: bool
             e.preventDefault();
             onEdit();
           }}
-          className="absolute top-2 right-2 p-2 bg-primary/95 text-white rounded-xl opacity-0 group-hover:opacity-100 transition-all shadow-xl hover:scale-110 z-20"
+          className="absolute top-1 right-1 p-1.5 bg-primary/95 text-white rounded-xl opacity-0 group-hover:opacity-100 transition-all shadow-xl hover:scale-110 z-20"
         >
           <Edit2 className="h-3 w-3" />
         </button>

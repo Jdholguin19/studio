@@ -62,7 +62,9 @@ export const PROCESS_CATEGORIES: ProcessCategory[] = [
 export const PROCESSES: Process[] = [
   { id: 'plan-estrategica', name: 'Planificación Estratégica', icon: 'Target', color: '#132F4C', typeId: 'estratégico', description: 'Dirección y futuro de la organización.' },
   { id: 'ventas', name: 'Ventas', icon: 'Handshake', color: '#AEB8A9', typeId: 'operativo', description: 'Cierre de negocios y gestión comercial.' },
+  { id: 'mantenimiento', name: 'Mantenimiento de Ciudadela', icon: 'Settings', color: '#AEB8A9', typeId: 'operativo', description: 'Preservación de activos y áreas comunes.' },
   { id: 'legal', name: 'Gestión Legal', icon: 'Gavel', color: '#B97A7E', typeId: 'apoyo', description: 'Cumplimiento normativo y contratos.' },
+  { id: 'control-interno', name: 'Control Interno y Procesos', icon: 'ShieldCheck', color: '#B97A7E', typeId: 'apoyo', description: 'Auditoría y mejora continua.' },
 ];
 
 export const DOCUMENT_TYPES: DocumentType[] = [
@@ -76,5 +78,9 @@ export const DOCUMENT_TYPES: DocumentType[] = [
 
 export const MOCK_DOCUMENTS: Document[] = [
   { id: 'd1', processId: 'ventas', typeId: 'procedimientos', name: 'Procedimiento de Cierre de Venta', version: 'v2.1', updateDate: '2024-02-15', responsible: 'Juan Pérez', status: 'Vigente', url: '#' },
+  { id: 'd2', processId: 'ventas', typeId: 'politicas', name: 'Política de Descuentos Especiales', version: 'v1.0', updateDate: '2024-01-10', responsible: 'María López', status: 'Vigente', url: '#' },
+  { id: 'd3', processId: 'mantenimiento', typeId: 'instructivos', name: 'Instructivo de Seguridad en Obra', version: 'v1.2', updateDate: '2024-03-05', responsible: 'Carlos Ruiz', status: 'Vigente', url: '#' },
   { id: 'd4', processId: 'plan-estrategica', typeId: 'manuales', name: 'Manual de Identidad Visual Proyectos', version: 'v1.5', updateDate: '2024-03-01', responsible: 'Ana García', status: 'Vigente', url: '#' },
+  { id: 'd5', processId: 'legal', typeId: 'procedimientos', name: 'Procedimiento de Revisión de Contratos', version: 'v3.0', updateDate: '2024-02-20', responsible: 'Roberto Sánchez', status: 'Vigente', url: '#' },
+  { id: 'd6', processId: 'control-interno', typeId: 'formatos', name: 'Formato de Auditoría de Procesos', version: 'v1.1', updateDate: '2024-03-15', responsible: 'Elena Torres', status: 'Vigente', url: '#' },
 ];

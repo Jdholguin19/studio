@@ -100,29 +100,28 @@ export default function Home() {
           <div className="max-w-[1600px] mx-auto w-full p-4 md:p-6 space-y-6 flex-1 flex flex-col">
             
             {/* Banner Estilo Portada */}
-            <section className="relative rounded-[2.5rem] overflow-hidden shadow-xl h-[180px] md:h-[220px] flex items-center shrink-0 group">
+            <section className="relative rounded-[2.5rem] overflow-hidden shadow-xl h-[120px] md:h-[150px] flex items-center shrink-0 group">
               <div 
                 className="absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105"
                 style={{ 
                   backgroundImage: `url('${settings.welcomeImage}')`,
                   backgroundSize: 'cover',
-                  backgroundPosition: 'center 30%',
+                  backgroundPosition: 'center 40%',
                 }}
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/70 to-transparent" />
-                <div className="absolute inset-0 bg-primary/10 backdrop-blur-[1px]" />
               </div>
               
               <div className="relative z-10 px-10 md:px-16 w-full flex justify-between items-center">
-                <div className="flex flex-col space-y-2">
-                  <div className="inline-flex items-center gap-2 w-fit px-4 py-1.5 bg-white/10 rounded-full text-white backdrop-blur-md border border-white/10">
-                    <Sparkles className="h-3 w-3 text-accent" />
-                    <span className="text-[9px] font-black uppercase tracking-[0.3em]">CostaSol Digital</span>
+                <div className="flex flex-col space-y-1">
+                  <div className="inline-flex items-center gap-2 w-fit px-3 py-1 bg-white/10 rounded-full text-white backdrop-blur-md border border-white/10">
+                    <Sparkles className="h-2.5 w-2.5 text-accent" />
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em]">CostaSol Digital</span>
                   </div>
-                  <h1 className="text-4xl md:text-5xl font-black text-white tracking-tighter">
+                  <h1 className="text-3xl md:text-4xl font-black text-white tracking-tighter">
                     {settings.welcomeTitle}
                   </h1>
-                  <p className="text-sm md:text-md text-white/80 font-medium">
+                  <p className="text-xs md:text-sm text-white/80 font-medium">
                     {settings.welcomeSubtitle}
                   </p>
                 </div>
@@ -130,8 +129,8 @@ export default function Home() {
                 {isAdmin && (
                   <Dialog open={isBannerModalOpen} onOpenChange={setIsBannerModalOpen}>
                     <DialogTrigger asChild>
-                      <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20 rounded-2xl gap-2 h-10">
-                        <Edit2 className="h-4 w-4" /> Portada
+                      <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20 rounded-2xl gap-2 h-9 px-4 text-xs">
+                        <Edit2 className="h-3.5 w-3.5" /> Portada
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl max-w-md">
@@ -220,15 +219,15 @@ export default function Home() {
                           </DialogTitle>
                         </DialogHeader>
                         <form onSubmit={handleSavePlatform} className="space-y-4 pt-4">
-                          <div className="grid grid-cols-2 gap-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
                               <Label className="text-[10px] font-black uppercase tracking-widest">Nombre Comercial</Label>
-                              <Input name="name" defaultValue={editingPlatform?.name} className="rounded-xl" required />
+                              <Input name="name" defaultValue={editingPlatform?.name} className="rounded-xl h-12" required />
                             </div>
                             <div className="space-y-2">
-                              <Label className="text-[10px] font-black uppercase tracking-widest">Categoría</Label>
+                              <Label className="text-[10px] font-black uppercase tracking-widest">Categoría Operativa</Label>
                               <Select name="category" defaultValue={editingPlatform?.category || 'OPERACIONES'}>
-                                <SelectTrigger className="rounded-xl">
+                                <SelectTrigger className="rounded-xl h-12">
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent className="rounded-xl">
@@ -240,45 +239,46 @@ export default function Home() {
                             </div>
                           </div>
                           
-                          <div className="grid grid-cols-2 gap-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                              <Label className="text-[10px] font-black uppercase tracking-widest">Enlace (URL)</Label>
-                              <Input name="url" defaultValue={editingPlatform?.url} placeholder="https://..." className="rounded-xl" required />
+                              <Label className="text-[10px] font-black uppercase tracking-widest">Enlace Directo (URL)</Label>
+                              <Input name="url" defaultValue={editingPlatform?.url} placeholder="https://..." className="rounded-xl h-12" required />
                             </div>
                             <div className="space-y-2">
-                              <Label className="text-[10px] font-black uppercase tracking-widest">Estado Operativo</Label>
+                              <Label className="text-[10px] font-black uppercase tracking-widest">Estado de Disponibilidad</Label>
                               <Select name="status" defaultValue={editingPlatform?.status || 'active'}>
-                                <SelectTrigger className="rounded-xl">
+                                <SelectTrigger className="rounded-xl h-12">
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent className="rounded-xl">
-                                  <SelectItem value="active">Activo (Visible)</SelectItem>
-                                  <SelectItem value="maintenance">En Mantenimiento</SelectItem>
-                                  <SelectItem value="hidden">Oculto (Admin Only)</SelectItem>
+                                  <SelectItem value="active">Activo (Totalmente Operativo)</SelectItem>
+                                  <SelectItem value="maintenance">En Mantenimiento Programado</SelectItem>
+                                  <SelectItem value="unavailable">No disponible temporalmente</SelectItem>
+                                  <SelectItem value="hidden">Oculto (Solo Administración)</SelectItem>
                                 </SelectContent>
                               </Select>
                             </div>
                           </div>
 
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Descripción Corta (Visible al usuario)</Label>
+                            <Label className="text-[10px] font-black uppercase tracking-widest">Descripción para el Usuario</Label>
                             <Textarea name="description" defaultValue={editingPlatform?.description} className="rounded-xl min-h-[60px]" required />
                           </div>
 
                           <div className="space-y-2">
                             <Label className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
-                              Contexto Extendido para IA <Sparkles className="h-3 w-3 text-accent" />
+                              Contexto Estratégico para IA <Sparkles className="h-3 w-3 text-accent" />
                             </Label>
-                            <Textarea name="aiContext" defaultValue={editingPlatform?.aiContext} placeholder="Define aquí casos de uso específicos, roles relevantes y detalles técnicos que la IA usará para recomendar esta herramienta..." className="rounded-xl min-h-[100px] border-accent/20" />
+                            <Textarea name="aiContext" defaultValue={editingPlatform?.aiContext} placeholder="Define aquí casos de uso específicos, roles relevantes y detalles que la IA usará para recomendar esta herramienta de forma inteligente..." className="rounded-xl min-h-[100px] border-accent/20" />
                           </div>
 
                           <div className="flex items-center gap-4 py-2">
                             <label className="flex items-center gap-2 cursor-pointer">
                               <input type="checkbox" name="isExternal" defaultChecked={editingPlatform?.isExternal} className="rounded border-primary/20" />
-                              <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Desarrollo Externo</span>
+                              <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Socio Tecnológico Externo</span>
                             </label>
                           </div>
-                          <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Cambios</Button>
+                          <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Configuración</Button>
                         </form>
                       </DialogContent>
                     </Dialog>
