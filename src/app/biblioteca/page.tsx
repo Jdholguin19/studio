@@ -19,8 +19,7 @@ import {
   Smile,
   UserRound,
   Plus,
-  Edit2,
-  Trash2
+  Edit2
 } from 'lucide-react';
 import { PlatformSuggester } from '@/components/ai/PlatformSuggester';
 import { Button } from '@/components/ui/button';
@@ -103,7 +102,7 @@ export default function BibliotecaPage() {
                 </button>
                 <div className="space-y-0.5">
                   <h1 className="text-3xl font-black tracking-tighter text-primary">Mapa de Procesos</h1>
-                  <p className="text-xs text-primary/50 font-medium">Arquitectura Normativa de CostaSol</p>
+                  <p className="text-xs text-primary/50 font-medium">Arquitectura de Gestión Documental CostaSol</p>
                 </div>
               </div>
 
@@ -112,7 +111,7 @@ export default function BibliotecaPage() {
                   <Dialog open={isSettingsModalOpen} onOpenChange={setIsSettingsModalOpen}>
                     <DialogTrigger asChild>
                       <Button variant="outline" className="rounded-2xl gap-2 font-bold text-[10px] h-10">
-                        <Icons.Settings2 className="h-4 w-4" /> Etiquetas
+                        <Icons.Settings2 className="h-4 w-4" /> Configurar Cadena
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl">
@@ -128,7 +127,7 @@ export default function BibliotecaPage() {
                           <Label className="text-[10px] font-black uppercase tracking-widest">Salida (Satisfacción)</Label>
                           <Input name="outputLabel" defaultValue={settings.valueChainOutput} className="rounded-xl" />
                         </div>
-                        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar</Button>
+                        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Cambios</Button>
                       </form>
                     </DialogContent>
                   </Dialog>
@@ -151,11 +150,11 @@ export default function BibliotecaPage() {
                       <form onSubmit={handleSaveProcess} className="space-y-4 pt-4">
                         <div className="space-y-4">
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Nombre del Proceso</Label>
+                            <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Nombre del Proceso Institucional</Label>
                             <Input name="name" defaultValue={editingProcess?.name} className="rounded-xl h-12 w-full text-md font-bold" required />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Categoría Estratégica</Label>
+                            <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Categoría Estratégica</Label>
                             <Select name="typeId" defaultValue={editingProcess?.typeId || 'operativo'}>
                               <SelectTrigger className="rounded-xl h-12">
                                 <SelectValue />
@@ -169,20 +168,20 @@ export default function BibliotecaPage() {
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase tracking-widest">Descripción Funcional</Label>
+                          <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Descripción Funcional del Proceso</Label>
                           <Textarea name="description" defaultValue={editingProcess?.description} className="rounded-xl min-h-[80px]" required />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Color Institucional (Hex)</Label>
+                            <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Color Hex</Label>
                             <Input name="color" defaultValue={editingProcess?.color || '#132F4C'} placeholder="#000000" className="rounded-xl" />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Icono Lucide</Label>
+                            <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Icono Lucide</Label>
                             <Input name="icon" defaultValue={editingProcess?.icon || 'FileText'} placeholder="Target, Zap, etc." className="rounded-xl" />
                           </div>
                         </div>
-                        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Cambios</Button>
+                        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Proceso</Button>
                       </form>
                     </DialogContent>
                   </Dialog>
@@ -295,7 +294,7 @@ function ProcessCard({ process, isAdmin, onEdit }: { process: any, isAdmin: bool
                 className="w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-md shrink-0"
                 style={{ backgroundColor: `${process.color}15`, color: process.color }}
               >
-                <IconComponent className="h-6 w-6 md:h-7 md:h-7" />
+                <IconComponent className="h-6 w-6 md:h-7" />
               </div>
               <div className="space-y-1 min-w-0 flex-1">
                 <h3 className="text-[11px] md:text-xs font-black text-primary tracking-tight group-hover:text-accent transition-colors leading-[1.2] uppercase break-words">
@@ -307,7 +306,7 @@ function ProcessCard({ process, isAdmin, onEdit }: { process: any, isAdmin: bool
               </div>
             </div>
             <div className="pt-4 flex items-center justify-end gap-1 text-primary/10 group-hover:text-primary transition-all duration-300">
-              <span className="text-[8px] font-black uppercase tracking-widest">Explorar</span>
+              <span className="text-[8px] font-black uppercase tracking-widest">Explorar Documentación</span>
               <ArrowRight className="h-3 w-3" />
             </div>
           </CardContent>

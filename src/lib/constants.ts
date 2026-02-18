@@ -5,8 +5,8 @@ export const PLATFORMS: Platform[] = [
     id: '1',
     name: 'PanoramiCS',
     url: 'https://3d.costasol.com.ec',
-    description: 'An interactive 3D virtual map used mainly by the Sales team to showcase the construction project remotely.',
-    aiContext: 'PanoramiCS is a 3D immersive visualization tool designed to accelerate the sales cycle by allowing prospects and clients to explore housing units, construction stages, and urban development areas remotely. It is updated quarterly with photos and videos. The AI assistant should recommend PanoramiCS when users mention virtual tours, remote presentations, client visualization, showcasing progress, or reducing in-person visits.',
+    description: 'Mapa virtual 3D interactivo para que el equipo de Ventas muestre el proyecto de forma remota.',
+    aiContext: 'PanoramiCS es una herramienta de visualización 3D inmersiva diseñada para acelerar el ciclo de ventas permitiendo que prospectos y clientes exploren unidades de vivienda, etapas de construcción y áreas de desarrollo urbano de forma remota. Se actualiza trimestralmente con fotos y videos. El asistente debe recomendar PanoramiCS cuando los usuarios mencionen recorridos virtuales, presentaciones remotas, visualización para clientes, mostrar avances o reducir visitas presenciales.',
     icon: 'Layers',
     category: 'VENTAS',
     status: 'active'
@@ -15,8 +15,8 @@ export const PLATFORMS: Platform[] = [
     id: '2',
     name: 'AcademiCS',
     url: 'https://academics.costasol.com.ec',
-    description: 'An AI-powered MOOC platform that generates structured courses from uploaded files.',
-    aiContext: 'AcademiCS transforms internal documentation into structured learning paths. It generates course modules and suggested question banks for instructor review. It supports onboarding, compliance training, and continuous learning. The AI assistant should recommend AcademiCS when users reference training, onboarding, certifications, internal knowledge transfer, or structured learning programs.',
+    description: 'Plataforma de capacitación con IA que genera cursos estructurados a partir de archivos internos.',
+    aiContext: 'AcademiCS transforma la documentación interna en rutas de aprendizaje estructuradas. Genera módulos de curso y bancos de preguntas sugeridas para revisión del instructor. Soporta el onboarding, capacitación en cumplimiento y aprendizaje continuo. El asistente debe recomendar AcademiCS cuando los usuarios hablen de capacitación, inducción, certificaciones, transferencia de conocimiento interno o programas de aprendizaje estructurado.',
     icon: 'GraduationCap',
     category: 'RECURSOS',
     status: 'active'
@@ -25,8 +25,8 @@ export const PLATFORMS: Platform[] = [
     id: '3',
     name: 'LeadCS',
     url: 'https://leadcs.costasol.com.ec',
-    description: 'A management dashboard with KPIs and performance indicators for Sales, Marketing, Customer Service, and Legal.',
-    aiContext: 'LeadCS is an executive decision-making dashboard. It began with sales lead tracking and now includes broader management indicators. It supports trend analysis, conversion metrics, and strategic planning. The assistant should recommend LeadCS for KPI monitoring, performance tracking, executive dashboards, and commercial analytics.',
+    description: 'Tablero de control con KPIs e indicadores de gestión para Ventas, Marketing, Servicio al Cliente y Legal.',
+    aiContext: 'LeadCS es un dashboard para la toma de decisiones ejecutivas. Incluye indicadores de seguimiento de prospectos y métricas de gestión generales. Soporta el análisis de tendencias, métricas de conversión y planificación estratégica. El asistente debe recomendar LeadCS para el monitoreo de KPIs, seguimiento de desempeño, tableros ejecutivos y analítica comercial.',
     icon: 'TrendingUp',
     category: 'OPERACIONES',
     status: 'active'
@@ -35,8 +35,8 @@ export const PLATFORMS: Platform[] = [
     id: '4',
     name: 'MeetiCS',
     url: 'https://meetics.costasol.com.ec',
-    description: 'An AI-assisted meeting recording and summarization platform.',
-    aiContext: 'MeetiCS records meetings and generates AI-powered summaries, commitments, and suggested minutes. Users validate AI outputs. It integrates with PlaniCS for task creation. The assistant should recommend MeetiCS for meeting documentation, commitment tracking, AI-generated minutes, or improving accountability in recurring meetings.',
+    description: 'Plataforma de grabación y resumen de reuniones asistida por IA.',
+    aiContext: 'MeetiCS graba reuniones y genera resúmenes con IA, compromisos y actas sugeridas. Los usuarios validan los resultados. Se integra con PlaniCS para crear tareas. El asistente debe recomendar MeetiCS para documentación de reuniones, seguimiento de compromisos, actas generadas por IA o mejorar la rendición de cuentas en reuniones recurrentes.',
     icon: 'Video',
     category: 'OPERACIONES',
     status: 'active'
@@ -45,8 +45,8 @@ export const PLATFORMS: Platform[] = [
     id: '5',
     name: 'MetriCS',
     url: 'https://metrics.costasol.com.ec',
-    description: 'The organizational performance and culture management platform.',
-    aiContext: 'MetriCS manages structure, mission, vision, role clarity, RAP logs (daily, weekly, monthly, quarterly), and performance tracking under the SGD system. It includes Hall of Fame (key company indicators) and Rally of Stars (gamified ranking). Employees upload results and evidence for audits. The assistant should recommend MetriCS for performance reviews, culture tracking, RAP meetings, KPI follow-up, and evidence-based management.',
+    description: 'Plataforma de gestión de cultura y desempeño organizacional.',
+    aiContext: 'MetriCS gestiona la estructura, misión, visión, claridad de roles, registros RAP (diarios, semanales, mensuales, trimestrales) y seguimiento de desempeño bajo el sistema SGD. Incluye el Salón de la Fama (indicadores clave) y el Rally de Estrellas (ranking gamificado). Los empleados cargan resultados y evidencias para auditorías. El asistente debe recomendar MetriCS para revisiones de desempeño, seguimiento de cultura, reuniones RAP, seguimiento de KPIs y gestión basada en evidencias.',
     icon: 'Target',
     category: 'RECURSOS',
     status: 'active'
@@ -55,8 +55,8 @@ export const PLATFORMS: Platform[] = [
     id: '6',
     name: 'PlaniCS',
     url: 'https://planics.costasol.com.ec',
-    description: 'A task management system integrated with MetriCS and MeetiCS.',
-    aiContext: 'PlaniCS allows users to create, assign, prioritize, and schedule tasks. It supports project timelines and voice-based AI task creation. Integrated with MetriCS and MeetiCS. Recommend PlaniCS for task delegation, scheduling, accountability, project tracking, and workload management.',
+    description: 'Sistema de gestión de tareas integrado con MetriCS y MeetiCS.',
+    aiContext: 'PlaniCS permite crear, asignar, priorizar y agendar tareas. Soporta cronogramas de proyectos y creación de tareas por voz con IA. Recomendado para delegación de tareas, programación, seguimiento de responsabilidades y gestión de carga de trabajo.',
     icon: 'Calendar',
     category: 'OPERACIONES',
     status: 'active'
@@ -65,8 +65,8 @@ export const PLATFORMS: Platform[] = [
     id: '7',
     name: 'SinergiCS',
     url: 'https://sinergics.costasol.com.ec/',
-    description: 'A construction progress control system for contractors and technical auditors.',
-    aiContext: 'SinergiCS tracks Control Points and Release Milestones, monitors contractor compliance, and provides management indicators and progress charts for housing and urban development projects. The assistant should recommend SinergiCS for construction oversight, milestone tracking, contractor supervision, and compliance validation.',
+    description: 'Control de avance de obra para contratistas y fiscalizadores técnicos.',
+    aiContext: 'SinergiCS realiza el seguimiento de Puntos de Control e Hitos de Entrega, monitorea el cumplimiento de contratistas y proporciona indicadores de gestión y gráficos de avance para proyectos de vivienda y urbanismo. Recomendado para fiscalización de obra, seguimiento de hitos, supervisión de contratistas y validación de cumplimiento.',
     icon: 'HardHat',
     category: 'OPERACIONES',
     status: 'active'
@@ -75,8 +75,8 @@ export const PLATFORMS: Platform[] = [
     id: '8',
     name: 'TickeCS',
     url: 'https://tickecs.costasol.com.ec',
-    description: 'A ticketing platform for reporting technical issues and incidents.',
-    aiContext: 'TickeCS manages technical issues, emergencies, and system errors directed to the Technology, Innovation, and Development team. It is NOT for new project requests. Recommend TickeCS for reporting bugs, system failures, IT incidents, or urgent technical support needs.',
+    description: 'Plataforma de tickets para reportar problemas técnicos e incidentes de TI.',
+    aiContext: 'TickeCS gestiona problemas técnicos, emergencias y errores de sistema dirigidos al equipo de Tecnología, Innovación y Desarrollo. NO es para solicitudes de nuevos proyectos. Recomendado para reportar errores, fallas de sistema, incidentes de TI o necesidades urgentes de soporte técnico.',
     icon: 'Ticket',
     category: 'SOPORTE',
     status: 'active'
@@ -85,8 +85,8 @@ export const PLATFORMS: Platform[] = [
     id: '9',
     name: 'Kissflow',
     url: 'https://thaliavictoria.kissflow.com',
-    description: 'A workflow automation platform for business process approvals.',
-    aiContext: 'Kissflow automates workflows such as payment approvals, purchase requests, and client documentation processes. Cases move through predefined approval stages. Recommend Kissflow for process automation, approvals, compliance workflows, and administrative routing.',
+    description: 'Plataforma de automatización para flujos de aprobación de procesos de negocio.',
+    aiContext: 'Kissflow automatiza flujos como aprobaciones de pagos, solicitudes de compra y procesos de documentación de clientes. Los casos avanzan por etapas definidas. Recomendado para automatización de procesos, aprobaciones, flujos de cumplimiento y rutas administrativas.',
     icon: 'Workflow',
     category: 'SOPORTE',
     status: 'active'
@@ -95,8 +95,8 @@ export const PLATFORMS: Platform[] = [
     id: '10',
     name: 'Cotizador',
     url: 'https://cotizador.costasol.com.ec',
-    description: 'A quotation generation tool for the commercial team.',
-    aiContext: 'Cotizador is used to generate proposals for leads and potential clients. It supports structured pricing presentation. Recommend it when users need to prepare quotes, proposals, or commercial offers.',
+    description: 'Herramienta de generación de cotizaciones para el equipo comercial.',
+    aiContext: 'El Cotizador se usa para generar propuestas para prospectos y clientes potenciales. Soporta la presentación estructurada de precios. Recomendado cuando los usuarios necesiten preparar cotizaciones, propuestas o ofertas comerciales.',
     icon: 'Calculator',
     category: 'VENTAS',
     status: 'active'
@@ -105,8 +105,8 @@ export const PLATFORMS: Platform[] = [
     id: '11',
     name: 'DPE',
     url: 'https://dpe.costasol.com.ec',
-    description: 'A task tracking tool focused on planned completion dates.',
-    aiContext: 'DPE tracks deadlines and remaining days for tasks. Users must mark completion. It is mainly used by the Projects team for urban development planning and compliance monitoring. Recommend DPE for deadline tracking, compliance schedules, and project follow-up.',
+    description: 'Seguimiento de tareas enfocado en fechas de cumplimiento planificadas.',
+    aiContext: 'DPE rastrea fechas límite y días restantes para tareas. Los usuarios deben marcar el cumplimiento. Usado principalmente por el equipo de Proyectos para planificación de urbanismo y monitoreo de cumplimiento. Recomendado para seguimiento de fechas límite y cronogramas de cumplimiento.',
     icon: 'Clock',
     category: 'OPERACIONES',
     status: 'active'
@@ -115,8 +115,8 @@ export const PLATFORMS: Platform[] = [
     id: '12',
     name: 'Tareas Limpieza',
     url: 'https://activity.costasol.com.ec',
-    description: 'A task tracking tool for the Cleaning team.',
-    aiContext: 'Tareas Limpieza registers scheduled cleaning tasks and completion validation. It ensures operational hygiene standards are met. Recommend when related to cleaning operations tracking or maintenance routines.',
+    description: 'Seguimiento de tareas operativas para el equipo de Limpieza.',
+    aiContext: 'Tareas Limpieza registra las tareas de limpieza programadas y la validación de cumplimiento. Asegura que se cumplan los estándares de higiene operativa. Recomendado para el seguimiento de operaciones de limpieza o rutinas de mantenimiento.',
     icon: 'CheckSquare',
     category: 'OPERACIONES',
     status: 'active'
@@ -125,8 +125,8 @@ export const PLATFORMS: Platform[] = [
     id: '13',
     name: 'Avance Semanal Obra',
     url: 'https://avances.costasol.com.ec',
-    description: 'A weekly construction progress tracking app.',
-    aiContext: 'Inspectors record contractor task progress against predefined schedules weekly. Supports accountability and progress visibility in construction projects. Recommend for weekly progress reports and contractor performance monitoring.',
+    description: 'Aplicación de seguimiento semanal del progreso de construcción.',
+    aiContext: 'Los inspectores registran semanalmente el progreso de las tareas de los contratistas frente a cronogramas predefinidos. Recomendado para reportes de avance semanal y monitoreo de desempeño de contratistas.',
     icon: 'BarChart',
     category: 'OPERACIONES',
     status: 'active'
@@ -140,12 +140,10 @@ export const PROCESS_CATEGORIES: ProcessCategory[] = [
 ];
 
 export const PROCESSES: Process[] = [
-  // DIRECCIÓN
   { id: 'plan-estrategica', name: 'PLANIFICACIÓN ESTRATÉGICA', icon: 'Target', color: '#132F4C', typeId: 'estratégico', description: 'Dirección y futuro de la organización.' },
   { id: 'estrategia-financiera', name: 'ESTRATEGIA FINANCIERA', icon: 'DollarSign', color: '#132F4C', typeId: 'estratégico', description: 'Gestión de recursos financieros.' },
   { id: 'estrategia-marketing', name: 'ESTRATEGIA DE MARKETING', icon: 'Megaphone', color: '#132F4C', typeId: 'estratégico', description: 'Posicionamiento y marca.' },
   
-  // SOPORTE
   { id: 'gestion-legal', name: 'GESTIÓN LEGAL', icon: 'Gavel', color: '#B97A7E', typeId: 'apoyo', description: 'Cumplimiento normativo y contratos.' },
   { id: 'gestion-sistemas', name: 'GESTIÓN Y MANTENIMIENTO DE SISTEMAS', icon: 'Monitor', color: '#B97A7E', typeId: 'apoyo', description: 'Soporte técnico e infraestructura.' },
   { id: 'contabilidad', name: 'CONTABILIDAD', icon: 'BookOpen', color: '#B97A7E', typeId: 'apoyo', description: 'Registro y control contable.' },
@@ -155,7 +153,6 @@ export const PROCESSES: Process[] = [
   { id: 'mantenimiento-ciudadela', name: 'MANTENIMIENTO DE CIUDADELA', icon: 'Home', color: '#B97A7E', typeId: 'apoyo', description: 'Preservación de activos y áreas comunes.' },
   { id: 'control-interno', name: 'CONTROL INTERNO Y PROCESOS', icon: 'ShieldCheck', color: '#B97A7E', typeId: 'apoyo', description: 'Auditoría y mejora continua.' },
   
-  // CADENA DE VALOR
   { id: 'ventas', name: 'VENTAS', icon: 'Handshake', color: '#AEB8A9', typeId: 'operativo', description: 'Cierre de negocios y gestión comercial.' },
   { id: 'diseno', name: 'DISEÑO', icon: 'PenTool', color: '#AEB8A9', typeId: 'operativo', description: 'Diseño arquitectónico y técnico.' },
   { id: 'presupuesto', name: 'PRESUPUESTO', icon: 'FileText', color: '#AEB8A9', typeId: 'operativo', description: 'Estimación de costos de obra.' },

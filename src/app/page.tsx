@@ -8,7 +8,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { PlatformCard } from '@/components/home/PlatformCard';
 import { PlatformSuggester } from '@/components/ai/PlatformSuggester';
-import { Sparkles, Plus, Edit2, Image as ImageIcon, Upload, XCircle } from 'lucide-react';
+import { Sparkles, Plus, Edit2, Image as ImageIcon, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -68,10 +68,10 @@ export default function Home() {
 
     if (editingPlatform) {
       setPlatforms(prev => prev.map(p => p.id === editingPlatform.id ? platformData : p));
-      toast({ title: "Plataforma actualizada" });
+      toast({ title: "Herramienta actualizada" });
     } else {
       setPlatforms(prev => [...prev, platformData]);
-      toast({ title: "Plataforma creada" });
+      toast({ title: "Herramienta añadida" });
     }
     setIsPlatformModalOpen(false);
     setEditingPlatform(null);
@@ -88,7 +88,7 @@ export default function Home() {
     }));
     setIsBannerModalOpen(false);
     setPreviewImage(null);
-    toast({ title: "Banner actualizado" });
+    toast({ title: "Banner actualizado con éxito" });
   };
 
   return (
@@ -130,24 +130,24 @@ export default function Home() {
                   <Dialog open={isBannerModalOpen} onOpenChange={setIsBannerModalOpen}>
                     <DialogTrigger asChild>
                       <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20 rounded-2xl gap-2 h-9 px-4 text-xs">
-                        <Edit2 className="h-3.5 w-3.5" /> Portada
+                        <Edit2 className="h-3.5 w-3.5" /> Cambiar Portada
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl max-w-md">
                       <DialogHeader>
-                        <DialogTitle className="text-2xl font-black text-primary">Configurar Portada</DialogTitle>
+                        <DialogTitle className="text-2xl font-black text-primary">Configurar Portada Principal</DialogTitle>
                       </DialogHeader>
                       <form onSubmit={handleSaveBanner} className="space-y-4 pt-4">
                         <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase tracking-widest">Título Principal</Label>
-                          <Input name="title" defaultValue={settings.welcomeTitle} className="rounded-xl" required />
+                          <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Título de Bienvenida</Label>
+                          <Input name="title" defaultValue={settings.welcomeTitle} className="rounded-xl h-12" required />
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase tracking-widest">Subtítulo</Label>
-                          <Input name="subtitle" defaultValue={settings.welcomeSubtitle} className="rounded-xl" required />
+                          <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Subtítulo Descriptivo</Label>
+                          <Input name="subtitle" defaultValue={settings.welcomeSubtitle} className="rounded-xl h-12" required />
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase tracking-widest">Imagen de Fondo</Label>
+                          <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Imagen Institucional (Fondo)</Label>
                           <div 
                             onClick={() => fileInputRef.current?.click()}
                             className="border-2 border-dashed border-primary/10 rounded-2xl p-6 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-primary/5 transition-colors"
@@ -163,12 +163,12 @@ export default function Home() {
                             ) : (
                               <>
                                 <Upload className="h-6 w-6 text-primary/40" />
-                                <span className="text-xs font-bold text-primary/40">Subir imagen desde mi equipo</span>
+                                <span className="text-xs font-bold text-primary/40">Seleccionar archivo del equipo</span>
                               </>
                             )}
                           </div>
                         </div>
-                        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold mt-4">Actualizar Portada</Button>
+                        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold mt-4">Actualizar Bienvenida</Button>
                       </form>
                     </DialogContent>
                   </Dialog>
@@ -181,7 +181,7 @@ export default function Home() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 px-2">
                 <div className="space-y-1">
                   <h2 className="text-2xl font-black text-primary tracking-tighter">Ecosistema Corporativo</h2>
-                  <p className="text-[10px] font-black text-primary/30 uppercase tracking-[0.3em]">Herramientas oficiales CostaSol</p>
+                  <p className="text-[10px] font-black text-primary/30 uppercase tracking-[0.3em]">Herramientas y Aplicaciones CostaSol</p>
                 </div>
                 
                 <div className="flex flex-wrap items-center gap-4">
@@ -208,24 +208,24 @@ export default function Home() {
                       if (!open) setEditingPlatform(null);
                     }}>
                       <DialogTrigger asChild>
-                        <Button className="bg-accent text-primary hover:bg-accent/90 rounded-full h-10 w-10 p-0">
+                        <Button className="bg-accent text-primary hover:bg-accent/90 rounded-full h-10 w-10 p-0 shadow-lg">
                           <Plus className="h-5 w-5" />
                         </Button>
                       </DialogTrigger>
                       <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl max-w-2xl">
                         <DialogHeader>
                           <DialogTitle className="text-2xl font-black text-primary">
-                            {editingPlatform ? 'Configurar Herramienta' : 'Nueva Herramienta'}
+                            {editingPlatform ? 'Editar Herramienta Digital' : 'Añadir Nueva Herramienta'}
                           </DialogTitle>
                         </DialogHeader>
                         <form onSubmit={handleSavePlatform} className="space-y-4 pt-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                              <Label className="text-[10px] font-black uppercase tracking-widest">Nombre Comercial</Label>
+                              <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Nombre Comercial</Label>
                               <Input name="name" defaultValue={editingPlatform?.name} className="rounded-xl h-12" required />
                             </div>
                             <div className="space-y-2">
-                              <Label className="text-[10px] font-black uppercase tracking-widest">Categoría Operativa</Label>
+                              <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Categoría Operativa</Label>
                               <Select name="category" defaultValue={editingPlatform?.category || 'OPERACIONES'}>
                                 <SelectTrigger className="rounded-xl h-12">
                                   <SelectValue />
@@ -241,44 +241,44 @@ export default function Home() {
                           
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                              <Label className="text-[10px] font-black uppercase tracking-widest">Enlace Directo (URL)</Label>
+                              <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Enlace Directo (URL)</Label>
                               <Input name="url" defaultValue={editingPlatform?.url} placeholder="https://..." className="rounded-xl h-12" required />
                             </div>
                             <div className="space-y-2">
-                              <Label className="text-[10px] font-black uppercase tracking-widest">Estado de Disponibilidad</Label>
+                              <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Estado de Disponibilidad</Label>
                               <Select name="status" defaultValue={editingPlatform?.status || 'active'}>
                                 <SelectTrigger className="rounded-xl h-12">
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent className="rounded-xl">
-                                  <SelectItem value="active">Activo (Totalmente Operativo)</SelectItem>
-                                  <SelectItem value="maintenance">En Mantenimiento Programado</SelectItem>
+                                  <SelectItem value="active">Activa (Totalmente Operativa)</SelectItem>
+                                  <SelectItem value="maintenance">En Mantenimiento</SelectItem>
                                   <SelectItem value="unavailable">No disponible temporalmente</SelectItem>
-                                  <SelectItem value="hidden">Oculto (Solo Administración)</SelectItem>
+                                  <SelectItem value="hidden">Oculta (Solo Administración)</SelectItem>
                                 </SelectContent>
                               </Select>
                             </div>
                           </div>
 
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest">Descripción para el Usuario</Label>
+                            <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Descripción para el Colaborador</Label>
                             <Textarea name="description" defaultValue={editingPlatform?.description} className="rounded-xl min-h-[60px]" required />
                           </div>
 
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
+                            <Label className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 text-primary/60">
                               Contexto Estratégico para IA <Sparkles className="h-3 w-3 text-accent" />
                             </Label>
-                            <Textarea name="aiContext" defaultValue={editingPlatform?.aiContext} placeholder="Define aquí casos de uso específicos, roles relevantes y detalles que la IA usará para recomendar esta herramienta de forma inteligente..." className="rounded-xl min-h-[100px] border-accent/20" />
+                            <Textarea name="aiContext" defaultValue={editingPlatform?.aiContext} placeholder="Defina aquí los casos de uso específicos y roles para que la IA recomiende esta herramienta inteligentemente..." className="rounded-xl min-h-[100px] border-accent/20" />
                           </div>
 
                           <div className="flex items-center gap-4 py-2">
                             <label className="flex items-center gap-2 cursor-pointer">
                               <input type="checkbox" name="isExternal" defaultChecked={editingPlatform?.isExternal} className="rounded border-primary/20" />
-                              <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Socio Tecnológico Externo</span>
+                              <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Es Herramienta Externa (Socio Tecnológico)</span>
                             </label>
                           </div>
-                          <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Configuración</Button>
+                          <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold">Guardar Cambios</Button>
                         </form>
                       </DialogContent>
                     </Dialog>

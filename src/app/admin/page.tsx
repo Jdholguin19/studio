@@ -29,7 +29,7 @@ import {
 
 export default function AdminPage() {
   const { user } = useAuth();
-  const { platforms, processes, documents, settings } = useData();
+  const { platforms, processes, documents } = useData();
   
   // --- BI STATE & FILTERS ---
   const [dateRange, setDateRange] = useState('30'); // '30', '15', '7', '1'
@@ -41,8 +41,8 @@ export default function AdminPage() {
       <div className="flex h-screen items-center justify-center bg-background">
         <div className="text-center space-y-4">
           <Icons.ShieldAlert className="h-16 w-16 text-destructive mx-auto" />
-          <h1 className="text-2xl font-bold">Acceso Denegado</h1>
-          <p className="text-muted-foreground">Esta sección es de uso exclusivo para Alta Dirección.</p>
+          <h1 className="text-2xl font-bold text-primary">Acceso Denegado</h1>
+          <p className="text-muted-foreground font-medium">Esta sección es de uso exclusivo para Alta Dirección.</p>
         </div>
       </div>
     );
@@ -66,9 +66,9 @@ export default function AdminPage() {
 
   const AI_ASSISTANT_STATS = [
     { name: 'Redirección Exitosa', value: 78, color: '#AEB8A9' },
-    { name: 'Búsqueda de Docs', value: 45, color: '#132F4C' },
-    { name: 'Onboarding', value: 22, color: '#D8CFC0' },
-    { name: 'Fricción Reportada', value: 8, color: '#B97A7E' },
+    { name: 'Búsqueda de Documentos', value: 45, color: '#132F4C' },
+    { name: 'Inducción / Onboarding', value: 22, color: '#D8CFC0' },
+    { name: 'Fricción de Navegación', value: 8, color: '#B97A7E' },
   ];
 
   const filteredProcesses = useMemo(() => {
@@ -129,7 +129,7 @@ export default function AdminPage() {
                   <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.3em]">Business Intelligence</p>
                 </div>
                 <h1 className="text-3xl font-black text-primary tracking-tighter">Tablero de Gestión Estratégica</h1>
-                <p className="text-sm text-primary/50 font-medium">Análisis de Madurez Digital y Adopción Corporativa</p>
+                <p className="text-sm text-primary/50 font-medium">Análisis de Madurez Digital y Adopción Corporativa en CostaSol</p>
               </div>
 
               <div className="flex gap-4">
@@ -164,15 +164,15 @@ export default function AdminPage() {
                     sub="Meta: 90%" 
                     icon={Icons.Zap} 
                     trend="+3.1%" 
-                    tooltip="Porcentaje de empleados que han ingresado al menos a 3 plataformas en el periodo seleccionado."
+                    tooltip="Porcentaje de colaboradores que utilizan activamente al menos 3 herramientas digitales."
                   />
                   <KPICard 
                     title="Usuarios Activos" 
                     value={stats.activeUsers} 
-                    sub="vs 118 anterior" 
+                    sub="vs periodo anterior" 
                     icon={Icons.Users} 
                     trend="+5.2%" 
-                    tooltip="Colaboradores únicos registrados con actividad en el ecosistema."
+                    tooltip="Cantidad única de colaboradores con actividad en las plataformas oficiales."
                   />
                   <KPICard 
                     title="Top Herramienta" 
@@ -180,7 +180,7 @@ export default function AdminPage() {
                     sub="Mayor interacción" 
                     icon={Icons.Award} 
                     trend="+2.4%" 
-                    tooltip="La plataforma que registra el mayor volumen de accesos y tiempo de sesión."
+                    tooltip="La plataforma que registra el mayor volumen de ingresos y tiempo de sesión."
                   />
                   <KPICard 
                     title="Crecimiento Uso" 
@@ -188,7 +188,7 @@ export default function AdminPage() {
                     sub="Último trimestre" 
                     icon={Icons.TrendingUp} 
                     trend="+1.5%" 
-                    tooltip="Incremento porcentual de interacciones totales comparado con el trimestre anterior."
+                    tooltip="Incremento porcentual de interacciones totales frente al trimestre pasado."
                   />
                 </div>
 
@@ -197,7 +197,7 @@ export default function AdminPage() {
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                        <div className="space-y-1">
                          <h3 className="text-lg font-black text-primary">Interacción por Plataforma</h3>
-                         <p className="text-[10px] text-primary/40 font-bold uppercase">Volumen de accesos totales</p>
+                         <p className="text-[10px] text-primary/40 font-bold uppercase">Volumen de accesos totales registrados</p>
                        </div>
                        <div className="flex flex-wrap gap-2">
                          {['TODOS', 'VENTAS', 'OPERACIONES', 'RECURSOS', 'SOPORTE'].map(cat => (
@@ -243,8 +243,8 @@ export default function AdminPage() {
                   <Card className="rounded-[2.5rem] border-none shadow-sm bg-primary text-white p-8 overflow-hidden relative flex flex-col">
                     <div className="relative z-10 space-y-8 flex-1">
                        <div className="space-y-1">
-                         <h3 className="text-lg font-black tracking-tight">Top Desempeño</h3>
-                         <p className="text-[10px] text-white/40 font-bold uppercase">Basado en tasa de crecimiento semanal</p>
+                         <h3 className="text-lg font-black tracking-tight">Top Desempeño Digital</h3>
+                         <p className="text-[10px] text-white/40 font-bold uppercase">Herramientas con mayor crecimiento de uso</p>
                        </div>
                        <div className="space-y-6">
                          {PLATFORM_USAGE.slice(0, 5).sort((a,b) => parseFloat(b.growth) - parseFloat(a.growth)).map((p, i) => (
@@ -265,7 +265,7 @@ export default function AdminPage() {
                        </div>
                     </div>
                     <div className="relative z-10 pt-8 border-t border-white/10 mt-8">
-                       <p className="text-[10px] font-black uppercase tracking-widest text-accent mb-4">Tendencia de Accesos</p>
+                       <p className="text-[10px] font-black uppercase tracking-widest text-accent mb-4">Tendencia Global de Accesos</p>
                        <div className="h-24">
                           <ResponsiveContainer width="100%" height="100%">
                             <AreaChart data={USAGE_TIMELINE}>
@@ -282,36 +282,36 @@ export default function AdminPage() {
               <TabsContent value="normativo" className="animate-fade-in space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <KPICard 
-                    title="Acervo Total" 
+                    title="Gestión Documental" 
                     value={stats.totalActiveDocs} 
                     sub="Documentos Vigentes" 
                     icon={Icons.FileText} 
                     trend="+4.8%" 
-                    tooltip="Cantidad total de documentos normativos marcados como 'Vigentes' en la Biblioteca."
+                    tooltip="Total de documentos normativos marcados como 'Vigentes' en la Biblioteca de Procesos."
                   />
                   <KPICard 
-                    title="Cobertura Sistémica" 
+                    title="Cobertura de Procesos" 
                     value="92%" 
-                    sub="Procesos con Docs" 
+                    sub="Salud Normativa" 
                     icon={Icons.ShieldCheck} 
                     trend="+1.2%" 
-                    tooltip="Porcentaje de procesos que cuentan con al menos 1 documento normativo vigente (Meta: 100%)."
+                    tooltip="Porcentaje de procesos que cuentan con documentación mínima requerida (Meta: 100%)."
                   />
                   <KPICard 
-                    title="Densidad Normativa" 
+                    title="Densidad Documental" 
                     value="2.4" 
-                    sub="Docs por proceso" 
+                    sub="Promedio por proceso" 
                     icon={Icons.Hash} 
                     trend="+0.3" 
-                    tooltip="Promedio de documentos por cada proceso organizacional definido en el mapa."
+                    tooltip="Cantidad promedio de documentos vigentes por cada proceso organizacional."
                   />
                   <KPICard 
-                    title="Crecimiento Acervo" 
+                    title="Crecimiento Base" 
                     value="+8.5%" 
                     sub="Este trimestre" 
                     icon={Icons.ChevronUpSquare} 
                     trend="+2.1%" 
-                    tooltip="Tasa de creación de nuevos documentos normativos en el periodo actual."
+                    tooltip="Tasa de creación y actualización de normativa en el periodo actual."
                   />
                 </div>
 
@@ -319,8 +319,8 @@ export default function AdminPage() {
                   <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                       <div className="space-y-1">
-                        <h3 className="text-xl font-black text-primary">Análisis de Acervo por Proceso</h3>
-                        <p className="text-xs text-primary/40 font-medium">Volumen y madurez de la documentación normativa</p>
+                        <h3 className="text-xl font-black text-primary">Análisis de Documentación por Proceso</h3>
+                        <p className="text-xs text-primary/40 font-medium">Volumen y madurez de la base normativa institucional</p>
                       </div>
                       <div className="flex gap-2">
                          {['TODOS', 'estratégico', 'operativo', 'apoyo'].map(type => (
@@ -365,8 +365,8 @@ export default function AdminPage() {
 
                 <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8">
                   <div className="space-y-1 mb-8">
-                    <h3 className="text-xl font-black text-primary">Madurez de Cobertura Normativa</h3>
-                    <p className="text-xs text-primary/40 font-medium">Capacidad de respuesta operativa basada en documentación</p>
+                    <h3 className="text-xl font-black text-primary">Madurez de Cobertura Documental</h3>
+                    <p className="text-xs text-primary/40 font-medium">Capacidad de respuesta operativa basada en documentación vigente</p>
                   </div>
                   <div className="h-80">
                     <ResponsiveContainer width="100%" height="100%">
@@ -390,9 +390,9 @@ export default function AdminPage() {
                   <div className="mt-8 flex items-start gap-3 bg-primary/5 p-4 rounded-2xl">
                     <Icons.Info className="h-5 w-5 text-primary/40 shrink-0 mt-0.5" />
                     <div className="space-y-1">
-                      <p className="text-[10px] font-black uppercase text-primary/60">Nota Estratégica</p>
+                      <p className="text-[10px] font-black uppercase text-primary/60">Análisis Estratégico</p>
                       <p className="text-[11px] text-primary/80 font-medium leading-relaxed">
-                        La **Cobertura Normativa** mide la suficiencia documental por proceso. Un proceso alcanza el 100% de madurez cuando cuenta con al menos 3 documentos clave (p.ej. Procedimiento, Instructivo y Formato). Una baja cobertura indica dependencia del conocimiento tácito del personal, aumentando el riesgo operativo ante rotación.
+                        La **Cobertura Documental** mide la suficiencia normativa por proceso. Un proceso alcanza el 100% de madurez cuando cuenta con la tríada documental clave (p.ej. Procedimiento, Instructivo y Formato). Una baja cobertura aumenta el riesgo de dependencia del conocimiento tácito y dificulta la escalabilidad operativa en CostaSol.
                       </p>
                     </div>
                   </div>
@@ -403,36 +403,36 @@ export default function AdminPage() {
               <TabsContent value="asistente" className="animate-fade-in space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <KPICard 
-                    title="Tasa Resolución" 
+                    title="Efectividad HomiCS" 
                     value={stats.aiSuccessRate} 
-                    sub="Meta: 95%" 
+                    sub="Resolución Directa" 
                     icon={Icons.Sparkles} 
                     trend="+1.5%" 
-                    tooltip="Porcentaje de consultas donde el usuario hizo clic en la recomendación sugerida por la IA."
+                    tooltip="Porcentaje de consultas donde el colaborador logró navegar exitosamente a través de la sugerencia de la IA."
                   />
                   <KPICard 
-                    title="Consultas Totales" 
+                    title="Interacciones Guía" 
                     value={Math.floor(520 * dateMultiplier)} 
-                    sub="vs 495 anterior" 
+                    sub="vs periodo anterior" 
                     icon={Icons.MessagesSquare} 
                     trend="+4.2%" 
-                    tooltip="Volumen total de interacciones registradas con la Guía HomiCS en el periodo."
+                    tooltip="Volumen total de diálogos y consultas registradas con la Guía HomiCS."
                   />
                   <KPICard 
                     title="Redirección Exitosa" 
                     value="78%" 
-                    sub="Efectividad" 
+                    sub="Tasa de Clics" 
                     icon={Icons.CornerUpRight} 
                     trend="+2.1%" 
-                    tooltip="Consultas que terminaron en la apertura exitosa de una plataforma o documento sugerido."
+                    tooltip="Casos donde la IA facilitó el acceso directo a una herramienta o documento normativo."
                   />
                   <KPICard 
-                    title="Ahorro Estimado" 
+                    title="Tiempo Optimizado" 
                     value="42h" 
-                    sub="Tiempo de búsqueda" 
+                    sub="Ahorro en Búsqueda" 
                     icon={Icons.Clock} 
                     trend="+5h" 
-                    tooltip="Cálculo basado en la reducción del tiempo promedio de búsqueda de herramientas y manuales."
+                    tooltip="Estimación de tiempo ahorrado al reducir la fricción en la búsqueda manual de manuales y enlaces."
                   />
                 </div>
 
@@ -440,7 +440,7 @@ export default function AdminPage() {
                   <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8 lg:col-span-1">
                      <div className="space-y-1 mb-8">
                        <h3 className="text-lg font-black text-primary">Naturaleza de Consultas</h3>
-                       <p className="text-[10px] text-primary/40 font-bold uppercase">Distribución por intención</p>
+                       <p className="text-[10px] text-primary/40 font-bold uppercase">Distribución de intención de uso</p>
                      </div>
                      <div className="h-64">
                        <ResponsiveContainer width="100%" height="100%">
@@ -467,8 +467,8 @@ export default function AdminPage() {
 
                   <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8 lg:col-span-2">
                     <div className="space-y-1 mb-8">
-                      <h3 className="text-lg font-black text-primary">Histórico IA vs Accesos Directos</h3>
-                      <p className="text-[10px] text-primary/40 font-bold uppercase">Tendencia de adopción del asistente</p>
+                      <h3 className="text-lg font-black text-primary">IA vs Accesos Manuales</h3>
+                      <p className="text-[10px] text-primary/40 font-bold uppercase">Tendencia de adopción del asistente inteligente</p>
                     </div>
                     <div className="h-80">
                        <ResponsiveContainer width="100%" height="100%">
@@ -538,4 +538,3 @@ function KPICard({ title, value, sub, icon: Icon, trend, tooltip }: any) {
     </TooltipProvider>
   );
 }
-
