@@ -2,6 +2,7 @@
 "use client"
 
 import React, { useState, useMemo, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { useData } from '@/hooks/use-data';
 import { Navbar } from '@/components/layout/Navbar';
@@ -30,6 +31,7 @@ import {
 
 export default function AdminPage() {
   const { user } = useAuth();
+  const router = useRouter();
   const { platforms, processes, documents } = useData();
   const [mounted, setMounted] = useState(false);
   
@@ -49,6 +51,13 @@ export default function AdminPage() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Redirección si el usuario cierra sesión mientras está en esta página
+  useEffect(() => {
+    if (mounted && !user) {
+      router.push('/');
+    }
+  }, [mounted, user, router]);
 
   const dateMultiplier = useMemo(() => {
     if (dateRange === '15') return 0.6;
@@ -110,6 +119,8 @@ export default function AdminPage() {
   }, [mounted, platforms, processes, documents, dateRange, dateMultiplier, processTypeFilter]);
 
   if (!user || user.role !== 'Administrador') {
+    if (mounted && !user) return null; // Esperando la redirección del useEffect
+
     return (
       <div className="flex h-screen items-center justify-center bg-background">
         <div className="text-center space-y-4">
