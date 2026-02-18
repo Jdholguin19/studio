@@ -177,24 +177,72 @@ export const DOCUMENT_TYPES: DocumentType[] = [
 ];
 
 export const MOCK_DOCUMENTS: Document[] = [
+  // PLAN ESTRATEGICA
   { id: 'd1', processId: 'plan-estrategica', typeId: 'manuales', name: 'Manual de Identidad Visual Proyectos', version: 'v1.5', updateDate: '2024-03-01', responsible: 'Ana García', status: 'Vigente', url: '#' },
+  { id: 'd1-2', processId: 'plan-estrategica', typeId: 'politicas', name: 'Código de Ética y Gobierno Corporativo', version: 'v2.0', updateDate: '2024-01-10', responsible: 'Directorio', status: 'Vigente', url: '#' },
+  { id: 'd1-3', processId: 'plan-estrategica', typeId: 'procedimientos', name: 'Procedimiento para Planificación Anual', version: 'v1.1', updateDate: '2023-12-15', responsible: 'Gerencia General', status: 'Vigente', url: '#' },
+  
+  // ESTRATEGIA FINANCIERA
   { id: 'd2', processId: 'estrategia-financiera', typeId: 'politicas', name: 'Política de Tesorería', version: 'v1.0', updateDate: '2024-01-15', responsible: 'Carlos Ruiz', status: 'Vigente', url: '#' },
+  { id: 'd2-2', processId: 'estrategia-financiera', typeId: 'instructivos', name: 'Instructivo para Flujo de Caja', version: 'v1.2', updateDate: '2024-02-01', responsible: 'Contraloría', status: 'Vigente', url: '#' },
+  
+  // MARKETING
   { id: 'd3', processId: 'estrategia-marketing', typeId: 'procedimientos', name: 'Procedimiento de Lanzamiento de Proyecto', version: 'v1.1', updateDate: '2024-02-10', responsible: 'Elena Torres', status: 'Vigente', url: '#' },
+  
+  // LEGAL
   { id: 'd4', processId: 'gestion-legal', typeId: 'procedimientos', name: 'Procedimiento de Revisión de Contratos', version: 'v3.0', updateDate: '2024-02-20', responsible: 'Roberto Sánchez', status: 'Vigente', url: '#' },
+  { id: 'd4-2', processId: 'gestion-legal', typeId: 'formatos', name: 'Plantilla de Contrato de Compra-Venta', version: 'v2.5', updateDate: '2024-01-20', responsible: 'Legal', status: 'Vigente', url: '#' },
+  
+  // SISTEMAS
   { id: 'd5', processId: 'gestion-sistemas', typeId: 'instructivos', name: 'Instructivo de Respaldo de Información', version: 'v1.0', updateDate: '2024-03-05', responsible: 'Juan Pérez', status: 'Vigente', url: '#' },
+  { id: 'd5-2', processId: 'gestion-sistemas', typeId: 'procedimientos', name: 'Procedimiento de Soporte Técnico Nivel 1', version: 'v1.4', updateDate: '2024-01-10', responsible: 'TI', status: 'Vigente', url: '#' },
+  { id: 'd5-3', processId: 'gestion-sistemas', typeId: 'manuales', name: 'Manual de Usuario HomiCS', version: 'v1.0', updateDate: '2024-03-15', responsible: 'Innovación', status: 'Vigente', url: '#' },
+  
+  // CONTABILIDAD
   { id: 'd6', processId: 'contabilidad', typeId: 'politicas', name: 'Política de Cierre Contable', version: 'v2.0', updateDate: '2024-02-28', responsible: 'María López', status: 'Vigente', url: '#' },
+  
+  // MAQUINARIA
   { id: 'd7', processId: 'mantenimiento-maquinaria', typeId: 'instructivos', name: 'Instructivo de Mantenimiento Preventivo', version: 'v1.2', updateDate: '2024-03-12', responsible: 'Carlos Ruiz', status: 'Vigente', url: '#' },
+  
+  // COBRANZAS
   { id: 'd8', processId: 'credito-cobranzas', typeId: 'procedimientos', name: 'Procedimiento de Evaluación de Crédito', version: 'v1.0', updateDate: '2024-01-20', responsible: 'Elena Torres', status: 'Vigente', url: '#' },
+  
+  // ADMINISTRACION
   { id: 'd9', processId: 'administracion', typeId: 'formatos', name: 'Formato de Solicitud de Vacaciones', version: 'v1.1', updateDate: '2024-03-15', responsible: 'Ana García', status: 'Vigente', url: '#' },
+  
+  // CIUDADELA
   { id: 'd10', processId: 'mantenimiento-ciudadela', typeId: 'manuales', name: 'Manual de Convivencia', version: 'v1.0', updateDate: '2024-02-10', responsible: 'Roberto Sánchez', status: 'Vigente', url: '#' },
+  
+  // CONTROL INTERNO
   { id: 'd11', processId: 'control-interno', typeId: 'formatos', name: 'Formato de Auditoría de Procesos', version: 'v1.1', updateDate: '2024-03-15', responsible: 'Elena Torres', status: 'Vigente', url: '#' },
+  { id: 'd11-2', processId: 'control-interno', typeId: 'manuales', name: 'Manual de Procesos Institucional', version: 'v1.0', updateDate: '2024-01-01', responsible: 'Control Interno', status: 'Vigente', url: '#' },
+  
+  // VENTAS
   { id: 'd12', processId: 'ventas', typeId: 'procedimientos', name: 'Procedimiento de Cierre de Venta', version: 'v2.1', updateDate: '2024-02-15', responsible: 'Juan Pérez', status: 'Vigente', url: '#' },
+  { id: 'd12-2', processId: 'ventas', typeId: 'instructivos', name: 'Instructivo Uso de Cotizador', version: 'v1.0', updateDate: '2024-01-20', responsible: 'Comercial', status: 'Vigente', url: '#' },
+  
+  // DISEÑO
   { id: 'd13', processId: 'diseno', typeId: 'manuales', name: 'Manual de Estándares de Diseño', version: 'v1.0', updateDate: '2024-01-05', responsible: 'María López', status: 'Vigente', url: '#' },
+  
+  // PRESUPUESTO
   { id: 'd14', processId: 'presupuesto', typeId: 'formatos', name: 'Plantilla de Análisis de Costos', version: 'v1.0', updateDate: '2024-03-01', responsible: 'Carlos Ruiz', status: 'Vigente', url: '#' },
+  
+  // COMPRAS
   { id: 'd15', processId: 'compras', typeId: 'politicas', name: 'Política de Selección de Proveedores', version: 'v1.2', updateDate: '2024-02-25', responsible: 'Ana García', status: 'Vigente', url: '#' },
+  
+  // BODEGA
   { id: 'd16', processId: 'bodega', typeId: 'instructivos', name: 'Instructivo de Toma de Inventarios', version: 'v1.0', updateDate: '2024-03-10', responsible: 'Roberto Sánchez', status: 'Vigente', url: '#' },
+  
+  // CONSTRUCCIÓN
   { id: 'd17', processId: 'construccion', typeId: 'instructivos', name: 'Instructivo de Seguridad en Obra', version: 'v1.2', updateDate: '2024-03-05', responsible: 'Carlos Ruiz', status: 'Vigente', url: '#' },
+  { id: 'd17-2', processId: 'construccion', typeId: 'procedimientos', name: 'Procedimiento de Manejo de Materiales', version: 'v1.0', updateDate: '2024-01-15', responsible: 'Construcción', status: 'Vigente', url: '#' },
+  
+  // FISCALIZACIÓN
   { id: 'd18', processId: 'fiscalizacion', typeId: 'formatos', name: 'Formato de Reporte de Fiscalización', version: 'v1.0', updateDate: '2024-02-18', responsible: 'Juan Pérez', status: 'Vigente', url: '#' },
+  
+  // SERVICIO CLIENTE
   { id: 'd19', processId: 'servicio-cliente', typeId: 'manuales', name: 'Manual de Atención al Cliente', version: 'v1.0', updateDate: '2024-01-12', responsible: 'María López', status: 'Vigente', url: '#' },
+  
+  // POSTVENTA
   { id: 'd20', processId: 'gestion-postventa', typeId: 'procedimientos', name: 'Procedimiento de Gestión de Garantías', version: 'v1.0', updateDate: '2024-03-20', responsible: 'Elena Torres', status: 'Vigente', url: '#' },
 ];

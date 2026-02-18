@@ -6,22 +6,35 @@ import { useData } from '@/hooks/use-data';
 import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar } from '@/components/layout/Sidebar';
 import * as Icons from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, 
   LineChart, Line, PieChart, Pie, Cell, AreaChart, Area, Legend
 } from 'recharts';
 import { cn } from '@/lib/utils';
+import { 
+  Tooltip as UITooltip, 
+  TooltipContent, 
+  TooltipProvider, 
+  TooltipTrigger 
+} from "@/components/ui/tooltip";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function AdminPage() {
   const { user } = useAuth();
-  const { platforms, processes, documents } = useData();
+  const { platforms, processes, documents, settings } = useData();
   
   // --- BI STATE & FILTERS ---
-  const [activeTab, setActiveTab] = useState('uso');
+  const [dateRange, setDateRange] = useState('30'); // '30', '15', '7', '1'
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedProcess, setSelectedProcess] = useState<string | null>(null);
+  const [processTypeFilter, setProcessTypeFilter] = useState<string | null>(null);
 
   if (!user || user.role !== 'Administrador') {
     return (
@@ -36,13 +49,20 @@ export default function AdminPage() {
   }
 
   // --- MOCK DATA SIMULATION (BI READY) ---
-  const PLATFORM_USAGE = platforms.map(p => ({
+  const dateMultiplier = useMemo(() => {
+    if (dateRange === '15') return 0.6;
+    if (dateRange === '7') return 0.3;
+    if (dateRange === '1') return 0.05;
+    return 1;
+  }, [dateRange]);
+
+  const PLATFORM_USAGE = useMemo(() => platforms.map(p => ({
     name: p.name,
     category: p.category,
-    value: Math.floor(Math.random() * 800) + 200,
+    value: Math.floor((Math.random() * 800 + 200) * dateMultiplier),
     growth: (Math.random() * 15).toFixed(1),
-    users: Math.floor(Math.random() * 45) + 5
-  })).sort((a, b) => b.value - a.value);
+    users: Math.floor((Math.random() * 45 + 5) * dateMultiplier)
+  })).sort((a, b) => b.value - a.value), [platforms, dateMultiplier]);
 
   const AI_ASSISTANT_STATS = [
     { name: 'Redirección Exitosa', value: 78, color: '#AEB8A9' },
@@ -51,31 +71,47 @@ export default function AdminPage() {
     { name: 'Fricción Reportada', value: 8, color: '#B97A7E' },
   ];
 
-  const DOC_MATURITY_DATA = processes.map(p => ({
-    name: p.name,
-    category: p.typeId,
-    docs: documents.filter(d => d.processId === p.id).length,
-    coverage: Math.floor(Math.random() * 40) + 60 // Simulated % coverage
-  }));
+  const filteredProcesses = useMemo(() => {
+    if (!processTypeFilter) return processes;
+    return processes.filter(p => p.typeId === processTypeFilter);
+  }, [processes, processTypeFilter]);
 
-  const USAGE_TIMELINE = Array.from({ length: 12 }, (_, i) => ({
-    month: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'][i],
-    acceso: Math.floor(Math.random() * 2000) + 1000,
-    consultasIA: Math.floor(Math.random() * 500) + 200
-  }));
+  const DOC_MATURITY_DATA = useMemo(() => filteredProcesses.map(p => {
+    const processDocs = documents.filter(d => d.processId === p.id);
+    return {
+      name: p.name,
+      category: p.typeId,
+      docs: processDocs.length,
+      coverage: processDocs.length > 0 ? (processDocs.length >= 3 ? 100 : Math.floor((processDocs.length / 3) * 100)) : 0
+    };
+  }), [filteredProcesses, documents]);
 
-  // --- FILTERED DATA LOGIC ---
+  const USAGE_TIMELINE = useMemo(() => {
+    const points = dateRange === '30' ? 12 : dateRange === '15' ? 7 : 4;
+    const labels = dateRange === '30' 
+      ? ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+      : Array.from({ length: points }, (_, i) => `Día ${i+1}`);
+
+    return labels.slice(0, points).map(label => ({
+      month: label,
+      acceso: Math.floor((Math.random() * 2000 + 1000) * (dateMultiplier + 0.5)),
+      consultasIA: Math.floor((Math.random() * 500 + 200) * (dateMultiplier + 0.5))
+    }));
+  }, [dateRange, dateMultiplier]);
+
   const filteredPlatformData = useMemo(() => {
-    if (!selectedCategory) return PLATFORM_USAGE;
+    if (!selectedCategory || selectedCategory === 'TODOS') return PLATFORM_USAGE;
     return PLATFORM_USAGE.filter(p => p.category === selectedCategory);
   }, [selectedCategory, PLATFORM_USAGE]);
 
-  const stats = {
+  const stats = useMemo(() => ({
     totalActiveDocs: documents.filter(d => d.status === 'Vigente').length,
     avgAdoption: '84%',
     aiSuccessRate: '92%',
-    docGrowth: '+12%'
-  };
+    docGrowth: '+12%',
+    activeUsers: Math.floor(124 * dateMultiplier),
+    topPlatform: PLATFORM_USAGE[0]?.name || 'N/A'
+  }), [documents, dateMultiplier, PLATFORM_USAGE]);
 
   return (
     <div className="flex h-screen bg-[#FDFCFB] overflow-hidden">
@@ -97,44 +133,81 @@ export default function AdminPage() {
               </div>
 
               <div className="flex gap-4">
-                <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl shadow-sm border border-primary/5">
-                  <Icons.Calendar className="h-4 w-4 text-primary/40" />
-                  <span className="text-xs font-bold text-primary">Últimos 30 días</span>
-                  <Icons.ChevronDown className="h-3 w-3 text-primary/20" />
-                </div>
+                <Select value={dateRange} onValueChange={setDateRange}>
+                  <SelectTrigger className="w-[180px] bg-white rounded-2xl shadow-sm border border-primary/5 font-bold text-xs h-10">
+                    <Icons.Calendar className="h-4 w-4 mr-2 text-primary/40" />
+                    <SelectValue placeholder="Periodo" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl">
+                    <SelectItem value="30">Últimos 30 días</SelectItem>
+                    <SelectItem value="15">Últimos 15 días</SelectItem>
+                    <SelectItem value="7">Últimos 7 días</SelectItem>
+                    <SelectItem value="1">Ayer</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
-            {/* Top KPIs */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <KPICard title="Acervo Normativo" value={stats.totalActiveDocs} sub="Documentos Vigentes" icon={Icons.FileText} trend="+5.2%" />
-              <KPICard title="Adopción Digital" value={stats.avgAdoption} sub="Uso de Ecosistema" icon={Icons.Zap} trend="+3.1%" />
-              <KPICard title="Efectividad Guía" value={stats.aiSuccessRate} sub="Resolución Asistente" icon={Icons.Sparkles} trend="+1.5%" />
-              <KPICard title="Crecimiento" value={stats.docGrowth} sub="Último Trimestre" icon={Icons.TrendingUp} trend="+12%" />
-            </div>
-
             <Tabs defaultValue="uso" className="space-y-6">
-              <TabsList className="bg-white p-1 rounded-2xl shadow-sm border border-primary/5">
-                <TabsTrigger value="uso" className="rounded-xl px-6 font-bold text-xs">Uso de Ecosistema</TabsTrigger>
-                <TabsTrigger value="normativo" className="rounded-xl px-6 font-bold text-xs">Madurez Normativa</TabsTrigger>
-                <TabsTrigger value="asistente" className="rounded-xl px-6 font-bold text-xs">Desempeño IA</TabsTrigger>
+              <TabsList className="bg-white p-1 rounded-2xl shadow-sm border border-primary/5 h-12">
+                <TabsTrigger value="uso" className="rounded-xl px-6 font-bold text-xs h-full data-[state=active]:bg-primary data-[state=active]:text-white">Uso de Ecosistema</TabsTrigger>
+                <TabsTrigger value="normativo" className="rounded-xl px-6 font-bold text-xs h-full data-[state=active]:bg-primary data-[state=active]:text-white">Madurez Normativa</TabsTrigger>
+                <TabsTrigger value="asistente" className="rounded-xl px-6 font-bold text-xs h-full data-[state=active]:bg-primary data-[state=active]:text-white">Desempeño IA</TabsTrigger>
               </TabsList>
 
               {/* TAB: ECOSISTEMA */}
               <TabsContent value="uso" className="animate-fade-in space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <KPICard 
+                    title="Adopción Digital" 
+                    value={stats.avgAdoption} 
+                    sub="Meta: 90%" 
+                    icon={Icons.Zap} 
+                    trend="+3.1%" 
+                    tooltip="Porcentaje de empleados que han ingresado al menos a 3 plataformas en el periodo seleccionado."
+                  />
+                  <KPICard 
+                    title="Usuarios Activos" 
+                    value={stats.activeUsers} 
+                    sub="vs 118 anterior" 
+                    icon={Icons.Users} 
+                    trend="+5.2%" 
+                    tooltip="Colaboradores únicos registrados con actividad en el ecosistema."
+                  />
+                  <KPICard 
+                    title="Top Herramienta" 
+                    value={stats.topPlatform} 
+                    sub="Mayor interacción" 
+                    icon={Icons.Award} 
+                    trend="+2.4%" 
+                    tooltip="La plataforma que registra el mayor volumen de accesos y tiempo de sesión."
+                  />
+                  <KPICard 
+                    title="Crecimiento Uso" 
+                    value="+12%" 
+                    sub="Último trimestre" 
+                    icon={Icons.TrendingUp} 
+                    trend="+1.5%" 
+                    tooltip="Incremento porcentual de interacciones totales comparado con el trimestre anterior."
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   <Card className="lg:col-span-2 rounded-[2.5rem] border-none shadow-sm bg-white p-8">
-                    <div className="flex justify-between items-center mb-8">
-                       <h3 className="text-lg font-black text-primary">Interacción por Plataforma</h3>
-                       <div className="flex gap-2">
-                         {['TODOS', 'VENTAS', 'OPERACIONES', 'RECURSOS'].map(cat => (
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                       <div className="space-y-1">
+                         <h3 className="text-lg font-black text-primary">Interacción por Plataforma</h3>
+                         <p className="text-[10px] text-primary/40 font-bold uppercase">Volumen de accesos totales</p>
+                       </div>
+                       <div className="flex flex-wrap gap-2">
+                         {['TODOS', 'VENTAS', 'OPERACIONES', 'RECURSOS', 'SOPORTE'].map(cat => (
                            <button 
                             key={cat} 
-                            onClick={() => setSelectedCategory(cat === 'TODOS' ? null : cat)}
+                            onClick={() => setSelectedCategory(cat)}
                             className={cn(
                               "text-[8px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full transition-all",
-                              (cat === 'TODOS' && !selectedCategory) || selectedCategory === cat 
-                                ? "bg-primary text-white" 
+                              selectedCategory === cat || (!selectedCategory && cat === 'TODOS')
+                                ? "bg-primary text-white shadow-md shadow-primary/20" 
                                 : "bg-primary/5 text-primary/40 hover:bg-primary/10"
                             )}
                            >
@@ -143,27 +216,38 @@ export default function AdminPage() {
                          ))}
                        </div>
                     </div>
-                    <div className="h-80">
+                    <div className="h-96">
                       <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={filteredPlatformData} onClick={(data) => data && setSelectedCategory(data.activePayload?.[0].payload.category)}>
+                        <BarChart data={filteredPlatformData} margin={{ bottom: 60 }}>
                           <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.05} />
-                          <XAxis dataKey="name" axisLine={false} tickLine={false} fontSize={10} />
+                          <XAxis 
+                            dataKey="name" 
+                            axisLine={false} 
+                            tickLine={false} 
+                            fontSize={10} 
+                            interval={0}
+                            angle={-45}
+                            textAnchor="end"
+                          />
                           <YAxis axisLine={false} tickLine={false} fontSize={10} />
                           <Tooltip 
                             contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 20px 40px rgba(0,0,0,0.1)'}} 
                             cursor={{fill: '#F3F4F6'}}
                           />
-                          <Bar dataKey="value" fill="#132F4C" radius={[6, 6, 0, 0]} barSize={40} />
+                          <Bar dataKey="value" fill="#132F4C" radius={[6, 6, 0, 0]} barSize={35} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
                   </Card>
 
-                  <Card className="rounded-[2.5rem] border-none shadow-sm bg-primary text-white p-8 overflow-hidden relative">
-                    <div className="relative z-10 space-y-8">
-                       <h3 className="text-lg font-black tracking-tight">Top Desempeño</h3>
+                  <Card className="rounded-[2.5rem] border-none shadow-sm bg-primary text-white p-8 overflow-hidden relative flex flex-col">
+                    <div className="relative z-10 space-y-8 flex-1">
+                       <div className="space-y-1">
+                         <h3 className="text-lg font-black tracking-tight">Top Desempeño</h3>
+                         <p className="text-[10px] text-white/40 font-bold uppercase">Basado en tasa de crecimiento semanal</p>
+                       </div>
                        <div className="space-y-6">
-                         {PLATFORM_USAGE.slice(0, 4).map((p, i) => (
+                         {PLATFORM_USAGE.slice(0, 5).sort((a,b) => parseFloat(b.growth) - parseFloat(a.growth)).map((p, i) => (
                            <div key={p.name} className="flex items-center justify-between">
                               <div className="flex items-center gap-3">
                                 <span className="text-xl font-black text-accent opacity-50">0{i+1}</span>
@@ -172,19 +256,22 @@ export default function AdminPage() {
                                   <p className="text-[9px] text-white/40 uppercase font-black">{p.category}</p>
                                 </div>
                               </div>
-                              <span className="text-xs font-black">+{p.growth}%</span>
+                              <div className="flex flex-col items-end">
+                                <span className="text-xs font-black">+{p.growth}%</span>
+                                <span className="text-[8px] text-white/30 font-bold">VS ANT</span>
+                              </div>
                            </div>
                          ))}
                        </div>
-                       <div className="pt-8 border-t border-white/10">
-                         <p className="text-[10px] font-black uppercase tracking-widest text-accent">Tendencia Mensual</p>
-                         <div className="h-20 mt-4">
-                            <ResponsiveContainer width="100%" height="100%">
-                              <AreaChart data={USAGE_TIMELINE.slice(-6)}>
-                                <Area type="monotone" dataKey="acceso" stroke="#AEB8A9" fill="#AEB8A9" fillOpacity={0.2} />
-                              </AreaChart>
-                            </ResponsiveContainer>
-                         </div>
+                    </div>
+                    <div className="relative z-10 pt-8 border-t border-white/10 mt-8">
+                       <p className="text-[10px] font-black uppercase tracking-widest text-accent mb-4">Tendencia de Accesos</p>
+                       <div className="h-24">
+                          <ResponsiveContainer width="100%" height="100%">
+                            <AreaChart data={USAGE_TIMELINE}>
+                              <Area type="monotone" dataKey="acceso" stroke="#AEB8A9" strokeWidth={3} fill="#AEB8A9" fillOpacity={0.2} dot={{r: 4, fill: '#AEB8A9'}} />
+                            </AreaChart>
+                          </ResponsiveContainer>
                        </div>
                     </div>
                   </Card>
@@ -193,51 +280,175 @@ export default function AdminPage() {
 
               {/* TAB: NORMATIVO */}
               <TabsContent value="normativo" className="animate-fade-in space-y-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8">
-                     <h3 className="text-lg font-black text-primary mb-8">Acervo por Proceso</h3>
-                     <div className="h-80">
-                       <ResponsiveContainer width="100%" height="100%">
-                         <BarChart data={DOC_MATURITY_DATA} layout="vertical">
-                           <CartesianGrid strokeDasharray="3 3" horizontal={false} strokeOpacity={0.05} />
-                           <XAxis type="number" hide />
-                           <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} fontSize={10} width={120} />
-                           <Tooltip contentStyle={{borderRadius: '12px'}} />
-                           <Bar dataKey="docs" fill="#132F4C" radius={[0, 4, 4, 0]} />
-                         </BarChart>
-                       </ResponsiveContainer>
-                     </div>
-                  </Card>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <KPICard 
+                    title="Acervo Total" 
+                    value={stats.totalActiveDocs} 
+                    sub="Documentos Vigentes" 
+                    icon={Icons.FileText} 
+                    trend="+4.8%" 
+                    tooltip="Cantidad total de documentos normativos marcados como 'Vigentes' en la Biblioteca."
+                  />
+                  <KPICard 
+                    title="Cobertura Sistémica" 
+                    value="92%" 
+                    sub="Procesos con Docs" 
+                    icon={Icons.ShieldCheck} 
+                    trend="+1.2%" 
+                    tooltip="Porcentaje de procesos que cuentan con al menos 1 documento normativo vigente (Meta: 100%)."
+                  />
+                  <KPICard 
+                    title="Densidad Normativa" 
+                    value="2.4" 
+                    sub="Docs por proceso" 
+                    icon={Icons.Hash} 
+                    trend="+0.3" 
+                    tooltip="Promedio de documentos por cada proceso organizacional definido en el mapa."
+                  />
+                  <KPICard 
+                    title="Crecimiento Acervo" 
+                    value="+8.5%" 
+                    sub="Este trimestre" 
+                    icon={Icons.ChevronUpSquare} 
+                    trend="+2.1%" 
+                    tooltip="Tasa de creación de nuevos documentos normativos en el periodo actual."
+                  />
+                </div>
 
+                <div className="grid grid-cols-1 lg:grid-cols-1 gap-6">
                   <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8">
-                     <h3 className="text-lg font-black text-primary mb-8">Madurez de Cobertura Normativa</h3>
-                     <div className="h-80">
-                       <ResponsiveContainer width="100%" height="100%">
-                         <LineChart data={DOC_MATURITY_DATA}>
-                           <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.05} />
-                           <XAxis dataKey="name" axisLine={false} tickLine={false} fontSize={9} />
-                           <YAxis axisLine={false} tickLine={false} fontSize={10} domain={[0, 100]} />
-                           <Tooltip contentStyle={{borderRadius: '12px'}} />
-                           <Line type="monotone" dataKey="coverage" name="Cobertura %" stroke="#AEB8A9" strokeWidth={3} dot={{r: 6, fill: '#AEB8A9'}} />
-                         </LineChart>
-                       </ResponsiveContainer>
-                     </div>
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                      <div className="space-y-1">
+                        <h3 className="text-xl font-black text-primary">Análisis de Acervo por Proceso</h3>
+                        <p className="text-xs text-primary/40 font-medium">Volumen y madurez de la documentación normativa</p>
+                      </div>
+                      <div className="flex gap-2">
+                         {['TODOS', 'estratégico', 'operativo', 'apoyo'].map(type => (
+                           <button 
+                            key={type} 
+                            onClick={() => setProcessTypeFilter(type === 'TODOS' ? null : type)}
+                            className={cn(
+                              "text-[9px] font-black uppercase tracking-widest px-4 py-2 rounded-full transition-all border",
+                              (type === 'TODOS' && !processTypeFilter) || processTypeFilter === type 
+                                ? "bg-primary text-white border-primary" 
+                                : "bg-white text-primary/40 border-primary/10 hover:border-primary/30"
+                            )}
+                           >
+                             {type === 'estratégico' ? 'Dirección' : type === 'operativo' ? 'Cadena Valor' : type === 'apoyo' ? 'Soporte' : 'Todos'}
+                           </button>
+                         ))}
+                      </div>
+                    </div>
+                    <div className="h-[600px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={DOC_MATURITY_DATA} layout="vertical" margin={{ left: 140, right: 40 }}>
+                          <CartesianGrid strokeDasharray="3 3" horizontal={false} strokeOpacity={0.05} />
+                          <XAxis type="number" axisLine={false} tickLine={false} fontSize={10} hide />
+                          <YAxis 
+                            dataKey="name" 
+                            type="category" 
+                            axisLine={false} 
+                            tickLine={false} 
+                            fontSize={9} 
+                            width={130}
+                            fontWeight="bold"
+                          />
+                          <Tooltip 
+                            contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 20px 40px rgba(0,0,0,0.1)'}}
+                          />
+                          <Bar dataKey="docs" name="Documentos Totales" fill="#132F4C" radius={[0, 4, 4, 0]} barSize={15} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
                   </Card>
                 </div>
+
+                <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8">
+                  <div className="space-y-1 mb-8">
+                    <h3 className="text-xl font-black text-primary">Madurez de Cobertura Normativa</h3>
+                    <p className="text-xs text-primary/40 font-medium">Capacidad de respuesta operativa basada en documentación</p>
+                  </div>
+                  <div className="h-80">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={DOC_MATURITY_DATA}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.05} />
+                        <XAxis 
+                          dataKey="name" 
+                          axisLine={false} 
+                          tickLine={false} 
+                          fontSize={8} 
+                          interval={0}
+                          angle={-30}
+                          textAnchor="end"
+                        />
+                        <YAxis axisLine={false} tickLine={false} fontSize={10} domain={[0, 100]} />
+                        <Tooltip contentStyle={{borderRadius: '16px', border: 'none'}} />
+                        <Line type="monotone" dataKey="coverage" name="Cobertura %" stroke="#AEB8A9" strokeWidth={4} dot={{r: 6, fill: '#AEB8A9', strokeWidth: 0}} activeDot={{r: 8}} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="mt-8 flex items-start gap-3 bg-primary/5 p-4 rounded-2xl">
+                    <Icons.Info className="h-5 w-5 text-primary/40 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black uppercase text-primary/60">Nota Estratégica</p>
+                      <p className="text-[11px] text-primary/80 font-medium leading-relaxed">
+                        La **Cobertura Normativa** mide la suficiencia documental por proceso. Un proceso alcanza el 100% de madurez cuando cuenta con al menos 3 documentos clave (p.ej. Procedimiento, Instructivo y Formato). Una baja cobertura indica dependencia del conocimiento tácito del personal, aumentando el riesgo operativo ante rotación.
+                      </p>
+                    </div>
+                  </div>
+                </Card>
               </TabsContent>
 
               {/* TAB: ASISTENTE */}
               <TabsContent value="asistente" className="animate-fade-in space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <KPICard 
+                    title="Tasa Resolución" 
+                    value={stats.aiSuccessRate} 
+                    sub="Meta: 95%" 
+                    icon={Icons.Sparkles} 
+                    trend="+1.5%" 
+                    tooltip="Porcentaje de consultas donde el usuario hizo clic en la recomendación sugerida por la IA."
+                  />
+                  <KPICard 
+                    title="Consultas Totales" 
+                    value={Math.floor(520 * dateMultiplier)} 
+                    sub="vs 495 anterior" 
+                    icon={Icons.MessagesSquare} 
+                    trend="+4.2%" 
+                    tooltip="Volumen total de interacciones registradas con la Guía HomiCS en el periodo."
+                  />
+                  <KPICard 
+                    title="Redirección Exitosa" 
+                    value="78%" 
+                    sub="Efectividad" 
+                    icon={Icons.CornerUpRight} 
+                    trend="+2.1%" 
+                    tooltip="Consultas que terminaron en la apertura exitosa de una plataforma o documento sugerido."
+                  />
+                  <KPICard 
+                    title="Ahorro Estimado" 
+                    value="42h" 
+                    sub="Tiempo de búsqueda" 
+                    icon={Icons.Clock} 
+                    trend="+5h" 
+                    tooltip="Cálculo basado en la reducción del tiempo promedio de búsqueda de herramientas y manuales."
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8 lg:col-span-1">
-                     <h3 className="text-lg font-black text-primary mb-8">Naturaleza de Consultas</h3>
+                     <div className="space-y-1 mb-8">
+                       <h3 className="text-lg font-black text-primary">Naturaleza de Consultas</h3>
+                       <p className="text-[10px] text-primary/40 font-bold uppercase">Distribución por intención</p>
+                     </div>
                      <div className="h-64">
                        <ResponsiveContainer width="100%" height="100%">
                          <PieChart>
                            <Pie data={AI_ASSISTANT_STATS} innerRadius={60} outerRadius={80} paddingAngle={8} dataKey="value">
                              {AI_ASSISTANT_STATS.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
                            </Pie>
-                           <Tooltip contentStyle={{borderRadius: '12px'}} />
+                           <Tooltip contentStyle={{borderRadius: '16px', border: 'none'}} />
                          </PieChart>
                        </ResponsiveContainer>
                      </div>
@@ -255,7 +466,10 @@ export default function AdminPage() {
                   </Card>
 
                   <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8 lg:col-span-2">
-                    <h3 className="text-lg font-black text-primary mb-8">Histórico de Interacción IA vs Accesos</h3>
+                    <div className="space-y-1 mb-8">
+                      <h3 className="text-lg font-black text-primary">Histórico IA vs Accesos Directos</h3>
+                      <p className="text-[10px] text-primary/40 font-bold uppercase">Tendencia de adopción del asistente</p>
+                    </div>
                     <div className="h-80">
                        <ResponsiveContainer width="100%" height="100%">
                          <AreaChart data={USAGE_TIMELINE}>
@@ -271,10 +485,11 @@ export default function AdminPage() {
                            </defs>
                            <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.05} />
                            <XAxis dataKey="month" axisLine={false} tickLine={false} fontSize={10} />
-                           <Tooltip contentStyle={{borderRadius: '12px'}} />
-                           <Area type="monotone" dataKey="acceso" name="Accesos Totales" stroke="#132F4C" fillOpacity={1} fill="url(#colorAcc)" />
-                           <Area type="monotone" dataKey="consultasIA" name="Consultas Guía" stroke="#AEB8A9" fillOpacity={1} fill="url(#colorIA)" />
-                           <Legend verticalAlign="top" align="right" iconType="circle" />
+                           <YAxis axisLine={false} tickLine={false} fontSize={10} />
+                           <Tooltip contentStyle={{borderRadius: '16px', border: 'none'}} />
+                           <Area type="monotone" dataKey="acceso" name="Accesos Directos" stroke="#132F4C" strokeWidth={3} fillOpacity={1} fill="url(#colorAcc)" dot={{r: 4}} />
+                           <Area type="monotone" dataKey="consultasIA" name="Consultas Guía" stroke="#AEB8A9" strokeWidth={3} fillOpacity={1} fill="url(#colorIA)" dot={{r: 4}} />
+                           <Legend verticalAlign="top" align="right" iconType="circle" wrapperStyle={{paddingBottom: '20px', fontSize: '10px', fontWeight: 'bold'}} />
                          </AreaChart>
                        </ResponsiveContainer>
                     </div>
@@ -290,20 +505,37 @@ export default function AdminPage() {
   );
 }
 
-function KPICard({ title, value, sub, icon: Icon, trend }: any) {
+function KPICard({ title, value, sub, icon: Icon, trend, tooltip }: any) {
+  const isPositive = trend.startsWith('+');
   return (
-    <Card className="rounded-[2.5rem] bg-white border border-primary/5 p-6 shadow-sm hover:shadow-md transition-shadow">
-      <div className="flex justify-between items-start mb-4">
-        <div className="p-3 bg-primary/5 rounded-2xl text-primary">
-          <Icon className="h-5 w-5" />
-        </div>
-        <span className="text-[10px] font-black text-accent uppercase tracking-widest">{trend}</span>
-      </div>
-      <div className="space-y-1">
-        <p className="text-[10px] font-black uppercase tracking-widest text-primary/30">{title}</p>
-        <h4 className="text-3xl font-black text-primary tracking-tighter">{value}</h4>
-        <p className="text-[9px] font-bold text-primary/40 uppercase">{sub}</p>
-      </div>
-    </Card>
+    <TooltipProvider>
+      <UITooltip>
+        <TooltipTrigger asChild>
+          <Card className="rounded-[2.5rem] bg-white border border-primary/5 p-6 shadow-sm hover:shadow-md transition-all group cursor-help">
+            <div className="flex justify-between items-start mb-4">
+              <div className="p-3 bg-primary/5 rounded-2xl text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                <Icon className="h-5 w-5" />
+              </div>
+              <div className={cn(
+                "flex items-center gap-1 px-2 py-1 rounded-full text-[9px] font-black uppercase tracking-widest",
+                isPositive ? "bg-emerald-50 text-emerald-600" : "bg-rose-50 text-rose-600"
+              )}>
+                {isPositive ? <Icons.ArrowUpRight className="h-2.5 w-2.5" /> : <Icons.ArrowDownRight className="h-2.5 w-2.5" />}
+                {trend}
+              </div>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] font-black uppercase tracking-widest text-primary/30">{title}</p>
+              <h4 className="text-3xl font-black text-primary tracking-tighter">{value}</h4>
+              <p className="text-[9px] font-bold text-primary/40 uppercase">{sub}</p>
+            </div>
+          </Card>
+        </TooltipTrigger>
+        <TooltipContent className="bg-primary text-white border-none rounded-xl p-3 max-w-xs shadow-2xl">
+          <p className="text-[10px] font-bold leading-relaxed">{tooltip}</p>
+        </TooltipContent>
+      </UITooltip>
+    </TooltipProvider>
   );
 }
+
