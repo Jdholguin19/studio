@@ -202,7 +202,7 @@ export default function BibliotecaPage() {
                   </div>
                   <div className="h-px flex-1 bg-primary/10" />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {strategicProcesses.map((p) => (
                     <ProcessCard key={p.id} process={p} isAdmin={isAdmin} onEdit={() => {
                       setEditingProcess(p);
@@ -262,7 +262,7 @@ export default function BibliotecaPage() {
                   </div>
                   <div className="h-px flex-1 bg-primary/10" />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-3 gap-3">
                   {supportProcesses.map((p) => (
                     <ProcessCard key={p.id} process={p} isAdmin={isAdmin} onEdit={() => {
                       setEditingProcess(p);
@@ -289,16 +289,16 @@ function ProcessCard({ process, isAdmin, onEdit }: { process: any, isAdmin: bool
     <div className="group relative h-full">
       <Link href={`/biblioteca/${process.id}`} className="block h-full">
         <Card className="premium-card bg-white border border-primary/5 hover:border-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 rounded-[2rem] overflow-hidden h-full">
-          <CardContent className="p-4 flex flex-col h-full">
-            <div className="flex flex-row items-center gap-4 flex-1 text-left min-w-0">
+          <CardContent className="p-5 flex flex-col h-full">
+            <div className="flex flex-row items-center gap-5 flex-1 text-left min-w-0">
               <div 
-                className="w-10 h-10 md:w-12 md:h-12 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-md shrink-0"
+                className="w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-md shrink-0"
                 style={{ backgroundColor: `${process.color}15`, color: process.color }}
               >
-                <IconComponent className="h-5 w-5 md:h-6 md:h-6" />
+                <IconComponent className="h-6 w-6 md:h-7 md:h-7" />
               </div>
-              <div className="space-y-0.5 min-w-0 flex-1">
-                <h3 className="text-[11px] md:text-xs font-black text-primary tracking-tight group-hover:text-accent transition-colors leading-tight truncate">
+              <div className="space-y-1 min-w-0 flex-1">
+                <h3 className="text-[11px] md:text-xs font-black text-primary tracking-tight group-hover:text-accent transition-colors leading-[1.2] uppercase break-words">
                   {process.name}
                 </h3>
                 <p className="text-[8px] text-muted-foreground/60 font-bold uppercase tracking-widest leading-tight line-clamp-2">
@@ -306,7 +306,7 @@ function ProcessCard({ process, isAdmin, onEdit }: { process: any, isAdmin: bool
                 </p>
               </div>
             </div>
-            <div className="pt-2 flex items-center justify-end gap-1 text-primary/10 group-hover:text-primary transition-all duration-300">
+            <div className="pt-4 flex items-center justify-end gap-1 text-primary/10 group-hover:text-primary transition-all duration-300">
               <span className="text-[8px] font-black uppercase tracking-widest">Explorar</span>
               <ArrowRight className="h-3 w-3" />
             </div>
@@ -320,7 +320,7 @@ function ProcessCard({ process, isAdmin, onEdit }: { process: any, isAdmin: bool
             e.preventDefault();
             onEdit();
           }}
-          className="absolute top-1 right-1 p-1.5 bg-primary/95 text-white rounded-xl opacity-0 group-hover:opacity-100 transition-all shadow-xl hover:scale-110 z-20"
+          className="absolute top-2 right-2 p-2 bg-primary/95 text-white rounded-xl opacity-0 group-hover:opacity-100 transition-all shadow-xl hover:scale-110 z-20"
         >
           <Edit2 className="h-3 w-3" />
         </button>
