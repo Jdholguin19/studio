@@ -1,6 +1,7 @@
+
 "use client"
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useData } from '@/hooks/use-data';
 import { Navbar } from '@/components/layout/Navbar';
@@ -15,7 +16,6 @@ import {
 import { cn } from '@/lib/utils';
 import { 
   Tooltip as UITooltip, 
-  TooltipContent, 
   TooltipProvider, 
   TooltipTrigger 
 } from "@/components/ui/tooltip";
@@ -30,11 +30,83 @@ import {
 export default function AdminPage() {
   const { user } = useAuth();
   const { platforms, processes, documents } = useData();
+  const [mounted, setMounted] = useState(false);
   
   // --- BI STATE & FILTERS ---
   const [dateRange, setDateRange] = useState('30'); // '30', '15', '7', '1'
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [processTypeFilter, setProcessTypeFilter] = useState<string | null>(null);
+
+  // --- CLIENT-ONLY DATA STATE (To avoid hydration mismatch with Math.random) ---
+  const [biData, setBiData] = useState<{
+    platformUsage: any[],
+    timeline: any[],
+    docMaturity: any[],
+    stats: any
+  } | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const dateMultiplier = useMemo(() => {
+    if (dateRange === '15') return 0.6;
+    if (dateRange === '7') return 0.3;
+    if (dateRange === '1') return 0.05;
+    return 1;
+  }, [dateRange]);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    // Generate simulated BI data on client side only
+    const pUsage = platforms.map(p => ({
+      name: p.name,
+      category: p.category,
+      value: Math.floor((Math.random() * 800 + 200) * dateMultiplier),
+      growth: (Math.random() * 15).toFixed(1),
+      users: Math.floor((Math.random() * 45 + 5) * dateMultiplier)
+    })).sort((a, b) => b.value - a.value);
+
+    const points = dateRange === '30' ? 12 : dateRange === '15' ? 7 : 4;
+    const labels = dateRange === '30' 
+      ? ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+      : Array.from({ length: points }, (_, i) => `Día ${i+1}`);
+
+    const tLine = labels.slice(0, points).map(label => ({
+      month: label,
+      acceso: Math.floor((Math.random() * 2000 + 1000) * (dateMultiplier + 0.5)),
+      consultasIA: Math.floor((Math.random() * 500 + 200) * (dateMultiplier + 0.5))
+    }));
+
+    const filteredProcesses = !processTypeFilter 
+      ? processes 
+      : processes.filter(p => p.typeId === processTypeFilter);
+
+    const dMaturity = filteredProcesses.map(p => {
+      const processDocs = documents.filter(d => d.processId === p.id);
+      return {
+        name: p.name,
+        category: p.typeId,
+        docs: processDocs.length,
+        coverage: processDocs.length > 0 ? (processDocs.length >= 3 ? 100 : Math.floor((processDocs.length / 3) * 100)) : 0
+      };
+    });
+
+    setBiData({
+      platformUsage: pUsage,
+      timeline: tLine,
+      docMaturity: dMaturity,
+      stats: {
+        totalActiveDocs: documents.filter(d => d.status === 'Vigente').length,
+        avgAdoption: '84%',
+        aiSuccessRate: '92%',
+        docGrowth: '+12%',
+        activeUsers: Math.floor(124 * dateMultiplier),
+        topPlatform: pUsage[0]?.name || 'N/A'
+      }
+    });
+  }, [mounted, platforms, processes, documents, dateRange, dateMultiplier, processTypeFilter]);
 
   if (!user || user.role !== 'Administrador') {
     return (
@@ -48,21 +120,7 @@ export default function AdminPage() {
     );
   }
 
-  // --- MOCK DATA SIMULATION (BI READY) ---
-  const dateMultiplier = useMemo(() => {
-    if (dateRange === '15') return 0.6;
-    if (dateRange === '7') return 0.3;
-    if (dateRange === '1') return 0.05;
-    return 1;
-  }, [dateRange]);
-
-  const PLATFORM_USAGE = useMemo(() => platforms.map(p => ({
-    name: p.name,
-    category: p.category,
-    value: Math.floor((Math.random() * 800 + 200) * dateMultiplier),
-    growth: (Math.random() * 15).toFixed(1),
-    users: Math.floor((Math.random() * 45 + 5) * dateMultiplier)
-  })).sort((a, b) => b.value - a.value), [platforms, dateMultiplier]);
+  if (!mounted || !biData) return null;
 
   const AI_ASSISTANT_STATS = [
     { name: 'Redirección Exitosa', value: 78, color: '#AEB8A9' },
@@ -71,47 +129,9 @@ export default function AdminPage() {
     { name: 'Fricción de Navegación', value: 8, color: '#B97A7E' },
   ];
 
-  const filteredProcesses = useMemo(() => {
-    if (!processTypeFilter) return processes;
-    return processes.filter(p => p.typeId === processTypeFilter);
-  }, [processes, processTypeFilter]);
-
-  const DOC_MATURITY_DATA = useMemo(() => filteredProcesses.map(p => {
-    const processDocs = documents.filter(d => d.processId === p.id);
-    return {
-      name: p.name,
-      category: p.typeId,
-      docs: processDocs.length,
-      coverage: processDocs.length > 0 ? (processDocs.length >= 3 ? 100 : Math.floor((processDocs.length / 3) * 100)) : 0
-    };
-  }), [filteredProcesses, documents]);
-
-  const USAGE_TIMELINE = useMemo(() => {
-    const points = dateRange === '30' ? 12 : dateRange === '15' ? 7 : 4;
-    const labels = dateRange === '30' 
-      ? ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
-      : Array.from({ length: points }, (_, i) => `Día ${i+1}`);
-
-    return labels.slice(0, points).map(label => ({
-      month: label,
-      acceso: Math.floor((Math.random() * 2000 + 1000) * (dateMultiplier + 0.5)),
-      consultasIA: Math.floor((Math.random() * 500 + 200) * (dateMultiplier + 0.5))
-    }));
-  }, [dateRange, dateMultiplier]);
-
-  const filteredPlatformData = useMemo(() => {
-    if (!selectedCategory || selectedCategory === 'TODOS') return PLATFORM_USAGE;
-    return PLATFORM_USAGE.filter(p => p.category === selectedCategory);
-  }, [selectedCategory, PLATFORM_USAGE]);
-
-  const stats = useMemo(() => ({
-    totalActiveDocs: documents.filter(d => d.status === 'Vigente').length,
-    avgAdoption: '84%',
-    aiSuccessRate: '92%',
-    docGrowth: '+12%',
-    activeUsers: Math.floor(124 * dateMultiplier),
-    topPlatform: PLATFORM_USAGE[0]?.name || 'N/A'
-  }), [documents, dateMultiplier, PLATFORM_USAGE]);
+  const filteredPlatformData = !selectedCategory || selectedCategory === 'TODOS'
+    ? biData.platformUsage
+    : biData.platformUsage.filter(p => p.category === selectedCategory);
 
   return (
     <div className="flex h-screen bg-[#FDFCFB] overflow-hidden">
@@ -160,7 +180,7 @@ export default function AdminPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <KPICard 
                     title="Adopción Digital" 
-                    value={stats.avgAdoption} 
+                    value={biData.stats.avgAdoption} 
                     sub="Meta: 90%" 
                     icon={Icons.Zap} 
                     trend="+3.1%" 
@@ -168,7 +188,7 @@ export default function AdminPage() {
                   />
                   <KPICard 
                     title="Usuarios Activos" 
-                    value={stats.activeUsers} 
+                    value={biData.stats.activeUsers} 
                     sub="vs periodo anterior" 
                     icon={Icons.Users} 
                     trend="+5.2%" 
@@ -176,7 +196,7 @@ export default function AdminPage() {
                   />
                   <KPICard 
                     title="Top Herramienta" 
-                    value={stats.topPlatform} 
+                    value={biData.stats.topPlatform} 
                     sub="Mayor interacción" 
                     icon={Icons.Award} 
                     trend="+2.4%" 
@@ -247,7 +267,7 @@ export default function AdminPage() {
                          <p className="text-[10px] text-white/40 font-bold uppercase">Herramientas con mayor crecimiento de uso</p>
                        </div>
                        <div className="space-y-6">
-                         {PLATFORM_USAGE.slice(0, 5).sort((a,b) => parseFloat(b.growth) - parseFloat(a.growth)).map((p, i) => (
+                         {biData.platformUsage.slice(0, 5).sort((a,b) => parseFloat(b.growth) - parseFloat(a.growth)).map((p, i) => (
                            <div key={p.name} className="flex items-center justify-between">
                               <div className="flex items-center gap-3">
                                 <span className="text-xl font-black text-accent opacity-50">0{i+1}</span>
@@ -268,7 +288,7 @@ export default function AdminPage() {
                        <p className="text-[10px] font-black uppercase tracking-widest text-accent mb-4">Tendencia Global de Accesos</p>
                        <div className="h-24">
                           <ResponsiveContainer width="100%" height="100%">
-                            <AreaChart data={USAGE_TIMELINE}>
+                            <AreaChart data={biData.timeline}>
                               <Area type="monotone" dataKey="acceso" stroke="#AEB8A9" strokeWidth={3} fill="#AEB8A9" fillOpacity={0.2} dot={{r: 4, fill: '#AEB8A9'}} />
                             </AreaChart>
                           </ResponsiveContainer>
@@ -283,7 +303,7 @@ export default function AdminPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <KPICard 
                     title="Gestión Documental" 
-                    value={stats.totalActiveDocs} 
+                    value={biData.stats.totalActiveDocs} 
                     sub="Documentos Vigentes" 
                     icon={Icons.FileText} 
                     trend="+4.8%" 
@@ -309,7 +329,7 @@ export default function AdminPage() {
                     title="Crecimiento Base" 
                     value="+8.5%" 
                     sub="Este trimestre" 
-                    icon={Icons.ChevronUpSquare} 
+                    icon={Icons.ChevronUp} 
                     trend="+2.1%" 
                     tooltip="Tasa de creación y actualización de normativa en el periodo actual."
                   />
@@ -341,7 +361,7 @@ export default function AdminPage() {
                     </div>
                     <div className="h-[600px]">
                       <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={DOC_MATURITY_DATA} layout="vertical" margin={{ left: 140, right: 40 }}>
+                        <BarChart data={biData.docMaturity} layout="vertical" margin={{ left: 140, right: 40 }}>
                           <CartesianGrid strokeDasharray="3 3" horizontal={false} strokeOpacity={0.05} />
                           <XAxis type="number" axisLine={false} tickLine={false} fontSize={10} hide />
                           <YAxis 
@@ -370,7 +390,7 @@ export default function AdminPage() {
                   </div>
                   <div className="h-80">
                     <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={DOC_MATURITY_DATA}>
+                      <LineChart data={biData.docMaturity}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.05} />
                         <XAxis 
                           dataKey="name" 
@@ -404,7 +424,7 @@ export default function AdminPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <KPICard 
                     title="Efectividad HomiCS" 
-                    value={stats.aiSuccessRate} 
+                    value={biData.stats.aiSuccessRate} 
                     sub="Resolución Directa" 
                     icon={Icons.Sparkles} 
                     trend="+1.5%" 
@@ -472,7 +492,7 @@ export default function AdminPage() {
                     </div>
                     <div className="h-80">
                        <ResponsiveContainer width="100%" height="100%">
-                         <AreaChart data={USAGE_TIMELINE}>
+                         <AreaChart data={biData.timeline}>
                            <defs>
                              <linearGradient id="colorAcc" x1="0" y1="0" x2="0" y2="1">
                                <stop offset="5%" stopColor="#132F4C" stopOpacity={0.1}/>
