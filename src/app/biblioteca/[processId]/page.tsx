@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useMemo, useState } from 'react';
@@ -13,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { toast } from '@/hooks/use-toast';
-import { ArrowLeft, Plus, Edit2, ExternalLink, FileX, User, Trash2 } from 'lucide-react';
+import { ArrowLeft, Plus, Edit2, ExternalLink, FileX, User, Trash2, EyeOff } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -41,7 +42,7 @@ export default function ProcessDetailPage() {
     documents.filter(doc => 
       doc.processId === processId && 
       (selectedTypeId ? doc.typeId === selectedTypeId : true) &&
-      (!doc.hidden || isAdmin)
+      (doc.status === 'Vigente' || isAdmin)
     ),
     [documents, processId, selectedTypeId, isAdmin]
   );
@@ -69,7 +70,7 @@ export default function ProcessDetailPage() {
       version: formData.get('version') as string,
       updateDate: new Date().toISOString().split('T')[0],
       responsible: formData.get('responsible') as string,
-      status: 'Vigente' as const,
+      status: formData.get('status') as 'Vigente' | 'Obsoleto',
       url: formData.get('url') as string
     };
 
@@ -82,6 +83,11 @@ export default function ProcessDetailPage() {
     }
     setIsDocModalOpen(false);
     setEditingDoc(null);
+  };
+
+  const handleDeleteDocument = (id: string) => {
+    setDocuments(prev => prev.filter(d => d.id !== id));
+    toast({ title: "Documento eliminado", variant: "destructive" });
   };
 
   if (!user || !process) return null;
@@ -128,22 +134,30 @@ export default function ProcessDetailPage() {
                       <Plus className="h-4 w-4" /> Agregar Documento
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl max-w-lg">
+                  <DialogContent className="rounded-[2.5rem] bg-white border-none shadow-2xl max-w-xl">
                     <DialogHeader>
                       <DialogTitle className="text-2xl font-black text-primary">
-                        {editingDoc ? 'Editar Documento' : 'Nuevo Documento'}
+                        {editingDoc ? 'Configurar Documento' : 'Nuevo Documento Normativo'}
                       </DialogTitle>
                     </DialogHeader>
-                    <form onSubmit={handleSaveDocument} className="space-y-4 pt-4">
+                    <form onSubmit={handleSaveDocument} className="space-y-5 pt-4">
+                      {/* Name - Full Width */}
+                      <div className="space-y-2">
+                        <Label className="text-[10px] font-black uppercase tracking-widest">Nombre del Documento</Label>
+                        <Input 
+                          name="name" 
+                          defaultValue={editingDoc?.name} 
+                          className="rounded-xl h-12 text-md font-bold border-primary/10" 
+                          placeholder="Ej: Manual de Identidad Corporativa"
+                          required 
+                        />
+                      </div>
+
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase tracking-widest">Nombre del Documento</Label>
-                          <Input name="name" defaultValue={editingDoc?.name} className="rounded-xl" required />
-                        </div>
-                        <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase tracking-widest">Tipo</Label>
+                          <Label className="text-[10px] font-black uppercase tracking-widest">Tipo de Documento</Label>
                           <Select name="typeId" defaultValue={editingDoc?.typeId || DOCUMENT_TYPES[0].id}>
-                            <SelectTrigger className="rounded-xl">
+                            <SelectTrigger className="rounded-xl h-12 border-primary/10">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -153,22 +167,51 @@ export default function ProcessDetailPage() {
                             </SelectContent>
                           </Select>
                         </div>
+                        <div className="space-y-2">
+                          <Label className="text-[10px] font-black uppercase tracking-widest">Vigencia / Estado</Label>
+                          <Select name="status" defaultValue={editingDoc?.status || 'Vigente'}>
+                            <SelectTrigger className="rounded-xl h-12 border-primary/10">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="rounded-xl">
+                              <SelectItem value="Vigente">Vigente (Visible para todos)</SelectItem>
+                              <SelectItem value="Obsoleto">No Vigente (Oculto para usuarios)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
                       </div>
+
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label className="text-[10px] font-black uppercase tracking-widest">Versión (ej: v1.0)</Label>
-                          <Input name="version" defaultValue={editingDoc?.version} className="rounded-xl" required />
+                          <Input name="version" defaultValue={editingDoc?.version} className="rounded-xl h-12 border-primary/10" required />
                         </div>
                         <div className="space-y-2">
                           <Label className="text-[10px] font-black uppercase tracking-widest">Responsable</Label>
-                          <Input name="responsible" defaultValue={editingDoc?.responsible} className="rounded-xl" required />
+                          <Input name="responsible" defaultValue={editingDoc?.responsible} className="rounded-xl h-12 border-primary/10" required />
                         </div>
                       </div>
+
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest">Enlace SharePoint / URL</Label>
-                        <Input name="url" defaultValue={editingDoc?.url} placeholder="https://..." className="rounded-xl" />
+                        <Input name="url" defaultValue={editingDoc?.url} placeholder="https://..." className="rounded-xl h-12 border-primary/10" />
                       </div>
-                      <Button type="submit" className="w-full bg-primary text-white rounded-xl h-12 font-bold mt-4">Guardar Documento</Button>
+
+                      <div className="flex gap-3 pt-4">
+                        {editingDoc && (
+                          <Button 
+                            type="button" 
+                            variant="destructive"
+                            onClick={() => handleDeleteDocument(editingDoc.id)}
+                            className="rounded-xl h-12 px-6"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        )}
+                        <Button type="submit" className="flex-1 bg-primary text-white rounded-xl h-12 font-bold">
+                          Guardar Cambios Normativos
+                        </Button>
+                      </div>
                     </form>
                   </DialogContent>
                 </Dialog>
@@ -216,7 +259,10 @@ export default function ProcessDetailPage() {
                   filteredDocuments.map((doc) => (
                     <Card 
                       key={doc.id} 
-                      className="premium-card cursor-pointer group hover:border-primary/20 border border-primary/5 bg-white shadow-sm rounded-[2.5rem] overflow-hidden transition-all duration-300 relative"
+                      className={cn(
+                        "premium-card cursor-pointer group hover:border-primary/20 border border-primary/5 bg-white shadow-sm rounded-[2.5rem] overflow-hidden transition-all duration-300 relative",
+                        doc.status !== 'Vigente' && "opacity-60 grayscale-[0.5]"
+                      )}
                     >
                       <CardContent className="p-8 space-y-6" onClick={() => handleDocClick(doc.url)}>
                         <div className="flex justify-between items-start">
@@ -224,9 +270,16 @@ export default function ProcessDetailPage() {
                             {(Icons as any)[DOCUMENT_TYPES.find(t => t.id === doc.typeId)?.icon || 'FileText'] ? 
                               React.createElement((Icons as any)[DOCUMENT_TYPES.find(t => t.id === doc.typeId)?.icon || 'FileText'], { className: "h-6 w-6" }) : <Icons.FileText />}
                           </div>
-                          <Badge variant={doc.status === 'Vigente' ? 'secondary' : 'destructive'} className="rounded-full text-[8px] font-black px-3">
-                            {doc.status.toUpperCase()}
-                          </Badge>
+                          <div className="flex gap-2">
+                            {doc.status !== 'Vigente' && (
+                              <Badge variant="destructive" className="rounded-full text-[8px] font-black px-3 gap-1">
+                                <EyeOff className="h-2.5 w-2.5" /> NO VIGENTE
+                              </Badge>
+                            )}
+                            <Badge variant={doc.status === 'Vigente' ? 'secondary' : 'outline'} className="rounded-full text-[8px] font-black px-3">
+                              {doc.status.toUpperCase()}
+                            </Badge>
+                          </div>
                         </div>
                         
                         <div className="space-y-2">
@@ -254,7 +307,7 @@ export default function ProcessDetailPage() {
                       </CardContent>
 
                       {isAdmin && (
-                        <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                        <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
                           <button 
                             onClick={(e) => {
                               e.stopPropagation();
