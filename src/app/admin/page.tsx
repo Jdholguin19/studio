@@ -17,7 +17,8 @@ import { cn } from '@/lib/utils';
 import { 
   Tooltip as UITooltip, 
   TooltipProvider, 
-  TooltipTrigger 
+  TooltipTrigger,
+  TooltipContent
 } from "@/components/ui/tooltip";
 import {
   Select,
@@ -141,7 +142,7 @@ export default function AdminPage() {
         <main className="flex-1 overflow-y-auto p-4 md:p-8 scrollbar-hide">
           <div className="max-w-7xl mx-auto space-y-8 animate-fade-in pb-12">
             
-            {/* Executive Header */}
+            {/* Header Ejecutivo */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 mb-2">
