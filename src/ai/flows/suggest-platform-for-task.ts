@@ -6,7 +6,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { PROCESSES, MOCK_DOCUMENTS } from '@/lib/constants';
+import { MOCK_DOCUMENTS } from '@/lib/constants';
 
 const SuggestPlatformForTaskInputSchema = z.object({
   taskDescription: z.string().describe('La descripción de la tarea o necesidad del usuario.').max(500),
@@ -36,9 +36,10 @@ export async function suggestPlatformForTask(input: SuggestPlatformForTaskInput)
 
 const assistantPrompt = ai.definePrompt({
   name: 'assistantPrompt',
+  model: 'googleai/gemini-1.5-flash',
   input: {schema: SuggestPlatformForTaskInputSchema},
   output: {schema: SuggestPlatformForTaskOutputSchema},
-  prompt: `Eres la Guía HomiCS, el asistente inteligente premium de CostaSol.
+  prompt: `Eres la Guía HomiCS, el asistente inteligente premium de CostaSol en Guayaquil.
 
 CONTEXTO ACTUAL: {{{context}}}
 
@@ -53,7 +54,7 @@ REGLAS DE RECOMENDACIÓN:
 ${JSON.stringify(MOCK_DOCUMENTS.map(d => ({ name: d.name, processId: d.processId })), null, 2)}
 
 3. No inventes plataformas ni documentos que no estén en las listas.
-4. Responde con tono profesional, ejecutivo y siempre en español latinoamericano.
+4. Responde con tono profesional, ejecutivo y siempre en español latinoamericano (Guayaquil).
 
 Genera la respuesta JSON.`
 });
@@ -71,7 +72,14 @@ const suggestPlatformForTaskFlow = ai.defineFlow(
       return output;
     } catch (error: any) {
       console.error('Error en el flujo de IA:', error);
-      throw error;
+      // Fallback básico si la IA falla por cuota
+      return {
+        suggestionType: 'platform',
+        name: 'Soporte TI',
+        url: '/biblioteca/gestion-sistemas',
+        description: 'Estamos experimentando una alta demanda en el asistente. Por favor, intenta de nuevo o busca manualmente en la biblioteca.',
+        roleRelevance: 'Aplica para todos los usuarios durante fallas de servicio.'
+      };
     }
   }
 );

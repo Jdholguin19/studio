@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -40,7 +39,7 @@ export default function AdminPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [processTypeFilter, setProcessTypeFilter] = useState<string | null>(null);
 
-  // --- CLIENT-ONLY DATA STATE (To avoid hydration mismatch with Math.random) ---
+  // --- CLIENT-ONLY DATA STATE ---
   const [biData, setBiData] = useState<{
     platformUsage: any[],
     timeline: any[],
@@ -52,7 +51,7 @@ export default function AdminPage() {
     setMounted(true);
   }, []);
 
-  // Redirección si el usuario cierra sesión mientras está en esta página
+  // Redirección si el usuario no es admin o no está logueado
   useEffect(() => {
     if (mounted && !user) {
       router.push('/');
@@ -67,9 +66,9 @@ export default function AdminPage() {
   }, [dateRange]);
 
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || !user || user.role !== 'Administrador') return;
 
-    // Generate simulated BI data on client side only
+    // Generar datos BI simulados solo en el cliente para evitar hidratación fallida
     const pUsage = platforms.map(p => ({
       name: p.name,
       category: p.category,
@@ -116,11 +115,13 @@ export default function AdminPage() {
         topPlatform: pUsage[0]?.name || 'N/A'
       }
     });
-  }, [mounted, platforms, processes, documents, dateRange, dateMultiplier, processTypeFilter]);
+  }, [mounted, user, platforms, processes, documents, dateRange, dateMultiplier, processTypeFilter]);
 
-  if (!user || user.role !== 'Administrador') {
-    if (mounted && !user) return null; // Esperando la redirección del useEffect
+  if (!mounted) return null;
 
+  if (!user) return null; // Redirigiendo vía useEffect...
+
+  if (user.role !== 'Administrador') {
     return (
       <div className="flex h-screen items-center justify-center bg-background">
         <div className="text-center space-y-4">
@@ -132,7 +133,7 @@ export default function AdminPage() {
     );
   }
 
-  if (!mounted || !biData) return null;
+  if (!biData) return null;
 
   const AI_ASSISTANT_STATS = [
     { name: 'Redirección Exitosa', value: 78, color: '#AEB8A9' },
@@ -160,8 +161,8 @@ export default function AdminPage() {
                   <div className="h-1.5 w-6 bg-accent rounded-full" />
                   <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.3em]">Business Intelligence</p>
                 </div>
-                <h1 className="text-3xl font-black text-primary tracking-tighter">Tablero de Gestión Estratégica</h1>
-                <p className="text-sm text-primary/50 font-medium">Análisis de Madurez Digital y Adopción Corporativa en CostaSol</p>
+                <h1 className="text-3xl font-black text-primary tracking-tighter">Gestión Estratégica Digital</h1>
+                <p className="text-sm text-primary/50 font-medium">Madurez Normativa y Adopción Corporativa CostaSol</p>
               </div>
 
               <div className="flex gap-4">
@@ -183,7 +184,7 @@ export default function AdminPage() {
             <Tabs defaultValue="uso" className="space-y-6">
               <TabsList className="bg-white p-1 rounded-2xl shadow-sm border border-primary/5 h-12">
                 <TabsTrigger value="uso" className="rounded-xl px-6 font-bold text-xs h-full data-[state=active]:bg-primary data-[state=active]:text-white">Uso de Ecosistema</TabsTrigger>
-                <TabsTrigger value="normativo" className="rounded-xl px-6 font-bold text-xs h-full data-[state=active]:bg-primary data-[state=active]:text-white">Madurez Normativa</TabsTrigger>
+                <TabsTrigger value="normativo" className="rounded-xl px-6 font-bold text-xs h-full data-[state=active]:bg-primary data-[state=active]:text-white">Madurez Documental</TabsTrigger>
                 <TabsTrigger value="asistente" className="rounded-xl px-6 font-bold text-xs h-full data-[state=active]:bg-primary data-[state=active]:text-white">Desempeño IA</TabsTrigger>
               </TabsList>
 
@@ -196,7 +197,7 @@ export default function AdminPage() {
                     sub="Meta: 90%" 
                     icon={Icons.Zap} 
                     trend="+3.1%" 
-                    tooltip="Porcentaje de colaboradores que utilizan activamente al menos 3 herramientas digitales."
+                    tooltip="Porcentaje de colaboradores que utilizan activamente el ecosistema digital."
                   />
                   <KPICard 
                     title="Usuarios Activos" 
@@ -204,7 +205,7 @@ export default function AdminPage() {
                     sub="vs periodo anterior" 
                     icon={Icons.Users} 
                     trend="+5.2%" 
-                    tooltip="Cantidad única de colaboradores con actividad en las plataformas oficiales."
+                    tooltip="Cantidad única de colaboradores con actividad en plataformas oficiales."
                   />
                   <KPICard 
                     title="Top Herramienta" 
@@ -212,7 +213,7 @@ export default function AdminPage() {
                     sub="Mayor interacción" 
                     icon={Icons.Award} 
                     trend="+2.4%" 
-                    tooltip="La plataforma que registra el mayor volumen de ingresos y tiempo de sesión."
+                    tooltip="La plataforma que registra el mayor volumen de accesos."
                   />
                   <KPICard 
                     title="Crecimiento Uso" 
@@ -220,7 +221,7 @@ export default function AdminPage() {
                     sub="Último trimestre" 
                     icon={Icons.TrendingUp} 
                     trend="+1.5%" 
-                    tooltip="Incremento porcentual de interacciones totales frente al trimestre pasado."
+                    tooltip="Incremento porcentual de interacciones totales."
                   />
                 </div>
 
@@ -228,7 +229,7 @@ export default function AdminPage() {
                   <Card className="lg:col-span-2 rounded-[2.5rem] border-none shadow-sm bg-white p-8">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                        <div className="space-y-1">
-                         <h3 className="text-lg font-black text-primary">Interacción por Plataforma</h3>
+                         <h3 className="text-lg font-black text-primary">Interacción por Herramienta</h3>
                          <p className="text-[10px] text-primary/40 font-bold uppercase">Volumen de accesos totales registrados</p>
                        </div>
                        <div className="flex flex-wrap gap-2">
@@ -276,7 +277,7 @@ export default function AdminPage() {
                     <div className="relative z-10 space-y-8 flex-1">
                        <div className="space-y-1">
                          <h3 className="text-lg font-black tracking-tight">Top Desempeño Digital</h3>
-                         <p className="text-[10px] text-white/40 font-bold uppercase">Herramientas con mayor crecimiento de uso</p>
+                         <p className="text-[10px] text-white/40 font-bold uppercase">Herramientas con mayor crecimiento</p>
                        </div>
                        <div className="space-y-6">
                          {biData.platformUsage.slice(0, 5).sort((a,b) => parseFloat(b.growth) - parseFloat(a.growth)).map((p, i) => (
@@ -297,7 +298,7 @@ export default function AdminPage() {
                        </div>
                     </div>
                     <div className="relative z-10 pt-8 border-t border-white/10 mt-8">
-                       <p className="text-[10px] font-black uppercase tracking-widest text-accent mb-4">Tendencia Global de Accesos</p>
+                       <p className="text-[10px] font-black uppercase tracking-widest text-accent mb-4">Tendencia Global</p>
                        <div className="h-24">
                           <ResponsiveContainer width="100%" height="100%">
                             <AreaChart data={biData.timeline}>
@@ -319,7 +320,7 @@ export default function AdminPage() {
                     sub="Documentos Vigentes" 
                     icon={Icons.FileText} 
                     trend="+4.8%" 
-                    tooltip="Total de documentos normativos marcados como 'Vigentes' en la Biblioteca de Procesos."
+                    tooltip="Total de normativa marcada como 'Vigente' en la Biblioteca de Procesos."
                   />
                   <KPICard 
                     title="Cobertura de Procesos" 
@@ -327,10 +328,10 @@ export default function AdminPage() {
                     sub="Salud Normativa" 
                     icon={Icons.ShieldCheck} 
                     trend="+1.2%" 
-                    tooltip="Porcentaje de procesos que cuentan con documentación mínima requerida (Meta: 100%)."
+                    tooltip="Porcentaje de procesos con documentación mínima requerida (Meta: 100%)."
                   />
                   <KPICard 
-                    title="Densidad Documental" 
+                    title="Densidad Normativa" 
                     value="2.4" 
                     sub="Promedio por proceso" 
                     icon={Icons.Hash} 
@@ -343,7 +344,7 @@ export default function AdminPage() {
                     sub="Este trimestre" 
                     icon={Icons.ChevronUp} 
                     trend="+2.1%" 
-                    tooltip="Tasa de creación y actualización de normativa en el periodo actual."
+                    tooltip="Tasa de creación y actualización de normativa."
                   />
                 </div>
 
@@ -394,41 +395,6 @@ export default function AdminPage() {
                     </div>
                   </Card>
                 </div>
-
-                <Card className="rounded-[3rem] border-none shadow-sm bg-white p-8">
-                  <div className="space-y-1 mb-8">
-                    <h3 className="text-xl font-black text-primary">Madurez de Cobertura Documental</h3>
-                    <p className="text-xs text-primary/40 font-medium">Capacidad de respuesta operativa basada en documentación vigente</p>
-                  </div>
-                  <div className="h-80">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={biData.docMaturity}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.05} />
-                        <XAxis 
-                          dataKey="name" 
-                          axisLine={false} 
-                          tickLine={false} 
-                          fontSize={8} 
-                          interval={0}
-                          angle={-30}
-                          textAnchor="end"
-                        />
-                        <YAxis axisLine={false} tickLine={false} fontSize={10} domain={[0, 100]} />
-                        <Tooltip contentStyle={{borderRadius: '16px', border: 'none'}} />
-                        <Line type="monotone" dataKey="coverage" name="Cobertura %" stroke="#AEB8A9" strokeWidth={4} dot={{r: 6, fill: '#AEB8A9', strokeWidth: 0}} activeDot={{r: 8}} />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </div>
-                  <div className="mt-8 flex items-start gap-3 bg-primary/5 p-4 rounded-2xl">
-                    <Icons.Info className="h-5 w-5 text-primary/40 shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <p className="text-[10px] font-black uppercase text-primary/60">Análisis Estratégico</p>
-                      <p className="text-[11px] text-primary/80 font-medium leading-relaxed">
-                        La **Cobertura Documental** mide la suficiencia normativa por proceso. Un proceso alcanza el 100% de madurez cuando cuenta con la tríada documental clave (p.ej. Procedimiento, Instructivo y Formato). Una baja cobertura aumenta el riesgo de dependencia del conocimiento tácito y dificulta la escalabilidad operativa en CostaSol.
-                      </p>
-                    </div>
-                  </div>
-                </Card>
               </TabsContent>
 
               {/* TAB: ASISTENTE */}
@@ -440,7 +406,7 @@ export default function AdminPage() {
                     sub="Resolución Directa" 
                     icon={Icons.Sparkles} 
                     trend="+1.5%" 
-                    tooltip="Porcentaje de consultas donde el colaborador logró navegar exitosamente a través de la sugerencia de la IA."
+                    tooltip="Porcentaje de consultas resueltas exitosamente por el asistente."
                   />
                   <KPICard 
                     title="Interacciones Guía" 
@@ -448,7 +414,7 @@ export default function AdminPage() {
                     sub="vs periodo anterior" 
                     icon={Icons.MessagesSquare} 
                     trend="+4.2%" 
-                    tooltip="Volumen total de diálogos y consultas registradas con la Guía HomiCS."
+                    tooltip="Volumen total de consultas registradas."
                   />
                   <KPICard 
                     title="Redirección Exitosa" 
@@ -456,7 +422,7 @@ export default function AdminPage() {
                     sub="Tasa de Clics" 
                     icon={Icons.CornerUpRight} 
                     trend="+2.1%" 
-                    tooltip="Casos donde la IA facilitó el acceso directo a una herramienta o documento normativo."
+                    tooltip="Casos donde la IA facilitó el acceso directo a herramientas o documentos."
                   />
                   <KPICard 
                     title="Tiempo Optimizado" 
@@ -464,7 +430,7 @@ export default function AdminPage() {
                     sub="Ahorro en Búsqueda" 
                     icon={Icons.Clock} 
                     trend="+5h" 
-                    tooltip="Estimación de tiempo ahorrado al reducir la fricción en la búsqueda manual de manuales y enlaces."
+                    tooltip="Estimación de tiempo ahorrado al reducir la fricción en la navegación."
                   />
                 </div>
 
